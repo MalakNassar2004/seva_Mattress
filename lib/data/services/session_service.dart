@@ -17,8 +17,15 @@ class AppUser {
   final String role;
   final bool active;
 
-  bool get isOwner => active && role == 'owner';
+  /// The real owner account only.
+  bool get isRealOwner => active && role == 'owner';
+
   bool get isManager => active && role == 'manager';
+
+  /// A manager has the same access as the owner (settings, discounts, costs,
+  /// exports, audit, staff). The only limits are on the owner account itself,
+  /// and the Firestore rules enforce them.
+  bool get isOwner => isRealOwner || isManager;
 }
 
 class SessionService {
