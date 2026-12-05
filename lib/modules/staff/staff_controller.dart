@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import '../../app/routes/app_routes.dart';
 import '../../app/widgets/shared_widgets.dart';
@@ -9,7 +10,6 @@ import 'staff_store.dart';
 enum StaffStatusFilter { active, deactivated }
 
 /// Staff list (owner). Opened from the More tab.
-/// UI state only. Backend wiring is marked with TODO(backend).
 class StaffController extends GetxController {
   final store = StaffStore.to;
 
@@ -51,21 +51,27 @@ class StaffController extends GetxController {
   void selectStatus(StaffStatusFilter s) => status.value = s;
 
   void onFiltersPressed() {
-    // TODO(design): advanced staff filters (location, shift).
+    // Advanced filters (location, shift) are not built yet.
   }
 
   /// Switch on a row. Turning off asks for confirmation first.
   Future<void> onActiveChanged(StaffMember m, bool value) async {
-    if (!value) {
-      final ok = await DeactivateStaffSheet.open(m);
-      if (!ok) return;
-      // TODO(backend): POST /staff/{id}/deactivate (revokes all sessions).
-      store.setActive(m.id, false);
-      showDarkToast('${m.name} deactivated and signed out');
-    } else {
-      // TODO(backend): POST /staff/{id}/activate.
-      store.setActive(m.id, true);
-      showDarkToast('${m.name} reactivated');
+    if (m.id == FirebaseAuth.instance.currentUser?.uid) {
+      showDarkToast('You cannot deactivate your own account');
+      return;
+    }
+    try {
+      if (!value) {
+        final ok = await DeactivateStaffSheet.open(m);
+        if (!ok) return;
+        await store.setActive(m.id, false);
+        showDarkToast('${m.name} deactivated');
+      } else {
+        await store.setActive(m.id, true);
+        showDarkToast('${m.name} reactivated');
+      }
+    } catch (_) {
+      showDarkToast('Could not update ${m.name}. Check the connection.');
     }
   }
 

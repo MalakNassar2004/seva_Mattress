@@ -1,4 +1,4 @@
-import 'dart:math';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -10,7 +10,6 @@ import 'staff_models.dart';
 import 'staff_store.dart';
 
 /// Add / Edit Staff. Arguments: staff id (edit) or nothing (add).
-/// UI state only. Backend wiring is marked with TODO(backend).
 class StaffFormController extends GetxController {
   final store = StaffStore.to;
 
@@ -26,8 +25,6 @@ class StaffFormController extends GetxController {
 
   // ---------------- State ----------------
   late final role = (editing?.role ?? StaffRole.cashier).obs;
-  late final pin = _randomPin().obs;
-  final pinVisible = false.obs;
   late final active = (editing?.active ?? true).obs;
   late final permissions = <String>{
     ...(editing?.permissions ?? StaffRole.cashier.template.permissions),
@@ -42,6 +39,9 @@ class StaffFormController extends GetxController {
   /// Set after "Create account" succeeds; shows the handover card.
   final created = Rxn<StaffMember>();
 
+  /// True while a save is running (blocks double taps).
+  final saving = false.obs;
+
   /// Field key -> error text.
   final errors = <String, String>{}.obs;
 
@@ -51,8 +51,9 @@ class StaffFormController extends GetxController {
       .take(4)
       .toList();
 
-  String get credentials =>
-      '${emailController.text.trim()} · PIN: ${pin.value}';
+  /// The employee signs in with this email. A password-reset email is sent
+  /// so they choose their own password.
+  String get credentials => emailController.text.trim();
 
   // ---------------- Actions ----------------
   void clearError(String key) => errors.remove(key);
@@ -64,13 +65,6 @@ class StaffFormController extends GetxController {
       discountCap.value = r.template.discountCap;
     }
   }
-
-  void generatePin() {
-    pin.value = _randomPin();
-    pinVisible.value = true;
-  }
-
-  void togglePinVisible() => pinVisible.toggle();
 
   void toggleActive(bool v) => active.value = v;
 
@@ -103,7 +97,7 @@ class StaffFormController extends GetxController {
 
   Future<void> onCopyCredentials() async {
     await Clipboard.setData(ClipboardData(text: credentials));
-    showDarkToast('Credentials copied');
+    showDarkToast('Email copied');
   }
 
   bool _validate() {
@@ -117,68 +111,89 @@ class StaffFormController extends GetxController {
     return e.isEmpty;
   }
 
-  void onSubmit() {
+  Future<void> onSubmit() async {
     if (created.value != null) {
       Get.back();
       return;
     }
-    if (!_validate()) return;
-    final base = editing;
-    final roleChanged = base != null && base.role != role.value;
-    final member = base == null
-        ? StaffMember(
-            id: store.nextId(),
-            name: nameController.text.trim(),
-            email: emailController.text.trim(),
-            phone: phoneController.text.trim(),
-            role: role.value,
-            title: role.value.label,
-            active: active.value,
-            lastActive: 'Never',
-            location: '—',
-            permissions: {...permissions},
-            discountCap: discountCap.value,
-            deactivatedOn: active.value ? null : 'Never activated',
-          )
-        : base.copyWith(
-            name: nameController.text.trim(),
-            email: emailController.text.trim(),
-            phone: phoneController.text.trim(),
-            role: role.value,
-            title: roleChanged ? role.value.label : base.title,
-            active: active.value,
-            permissions: {...permissions},
-            discountCap: discountCap.value,
-          );
-    // TODO(backend): POST / PATCH the employee and the temporary PIN.
-    store.save(member);
-    if (isEdit) {
-      Get.back();
-      showDarkToast('${member.name} updated');
-    } else {
-      pinVisible.value = true;
-      created.value = member;
-      showDarkToast('Account created for ${member.name}');
+    if (saving.value || !_validate()) return;
+    saving.value = true;
+    try {
+      final base = editing;
+      final roleChanged = base != null && base.role != role.value;
+      if (base != null) {
+        final member = base.copyWith(
+          name: nameController.text.trim(),
+          phone: phoneController.text.trim(),
+          role: role.value,
+          title: roleChanged ? role.value.label : base.title,
+          active: active.value,
+          permissions: {...permissions},
+          discountCap: discountCap.value,
+        );
+        await store.save(
+          member,
+          change: roleChanged
+              ? 'role ${base.role.name} → ${role.value.name}'
+              : null,
+        );
+        Get.back();
+        showDarkToast('${member.name} updated');
+      } else {
+        final member = StaffMember(
+          id: store.nextId(),
+          name: nameController.text.trim(),
+          email: emailController.text.trim(),
+          phone: phoneController.text.trim(),
+          role: role.value,
+          title: role.value.label,
+          active: active.value,
+          lastActive: 'Never',
+          location: '—',
+          permissions: {...permissions},
+          discountCap: discountCap.value,
+        );
+        await store.createEmployee(member);
+        created.value = member;
+        showDarkToast('Account created for ${member.name}');
+      }
+    } on FirebaseAuthException catch (e) {
+      switch (e.code) {
+        case 'email-already-in-use':
+          errors['email'] = 'This email already has an account';
+        case 'invalid-email':
+          errors['email'] = 'Enter a valid work email';
+        case 'operation-not-allowed':
+          showDarkToast('Sign-up is turned off in the Firebase console');
+        default:
+          showDarkToast('Could not create the account (${e.code})');
+      }
+    } catch (_) {
+      showDarkToast('Could not save. Check the connection and permissions.');
+    } finally {
+      saving.value = false;
     }
   }
 
   Future<void> onDeactivatePressed() async {
     final m = editing;
     if (m == null) return;
+    if (m.id == FirebaseAuth.instance.currentUser?.uid) {
+      showDarkToast('You cannot deactivate your own account');
+      return;
+    }
     final ok = await DeactivateStaffSheet.open(store.byId(m.id) ?? m);
     if (!ok) return;
-    // TODO(backend): POST /staff/{id}/deactivate (revokes all sessions).
-    store.setActive(m.id, false);
-    Get.back();
-    showDarkToast('${m.name} deactivated and signed out');
+    try {
+      await store.setActive(m.id, false);
+      Get.back();
+      showDarkToast('${m.name} deactivated');
+    } catch (_) {
+      showDarkToast('Could not deactivate. Check the connection.');
+    }
   }
 
   void onBackPressed() => Get.back();
-
-  static String _randomPin() {
-    final r = Random.secure();
-    return List.generate(6, (_) => r.nextInt(10)).join();
-  }
 
   @override
   void onClose() {

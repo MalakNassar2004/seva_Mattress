@@ -1,50 +1,69 @@
+import 'dart:async';
 import 'package:get/get.dart';
-import '../../app/utils/dates.dart';
-import 'staff_mock.dart';
+import 'package:seva_mattress/data/repositories/staff_repository.dart';
 import 'staff_models.dart';
 
-/// In-memory employees shared by Staff, Add / Edit Staff and the
-/// Permissions Manager, so a change on one screen shows on the others.
-/// TODO(backend): replace with a repository backed by the API.
+/// Employees shared by Staff, Add / Edit Staff and the Permissions Manager.
+/// Live from Firestore (`users` collection), so a change on one screen
+/// shows on the others and on other devices.
 class StaffStore extends GetxService {
   static StaffStore get to => Get.isRegistered<StaffStore>()
       ? Get.find<StaffStore>()
       : Get.put(StaffStore(), permanent: true);
 
-  final staff = <StaffMember>[...StaffMock.staff].obs;
+  final StaffRepository _repo = StaffRepository();
 
-  StaffMember? byId(String id) => staff.firstWhereOrNull((s) => s.id == id);
+  final staff = <StaffMember>[].obs;
+  final loading = true.obs;
 
-  void save(StaffMember m) {
-    final i = staff.indexWhere((x) => x.id == m.id);
-    if (i >= 0) {
-      staff[i] = m;
-    } else {
-      staff.insert(0, m);
-    }
-  }
+  /// Set when the list cannot be read (for example no permission).
+  final error = RxnString();
 
-  /// TODO(backend): deactivating must also revoke every session and token.
-  void setActive(String id, bool active) {
-    final m = byId(id);
-    if (m == null) return;
-    save(
-      m.copyWith(
-        active: active,
-        lastActive: active ? 'Just now' : m.lastActive,
-        deactivatedOn: active ? null : _today(),
-      ),
+  StreamSubscription<List<StaffMember>>? _sub;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _sub = _repo.watch().listen(
+      (list) {
+        staff.assignAll(list);
+        error.value = null;
+        loading.value = false;
+      },
+      onError: (Object e) {
+        error.value = 'Could not load the team.';
+        loading.value = false;
+      },
     );
   }
 
-  String nextId() {
-    var max = 0;
-    for (final s in staff) {
-      final n = int.tryParse(s.id.split('-').last) ?? 0;
-      if (n > max) max = n;
-    }
-    return 'EMP-${(max + 1).toString().padLeft(4, '0')}';
+  @override
+  void onClose() {
+    _sub?.cancel();
+    super.onClose();
   }
 
-  static String _today() => formatDate(DateTime.now());
+  StaffMember? byId(String id) => staff.firstWhereOrNull((s) => s.id == id);
+
+  /// Saves an existing employee (the id is the account uid).
+  Future<void> save(StaffMember m, {String? change}) =>
+      _repo.update(m.id, m, change: change);
+
+  /// Deactivating blocks the app for that account (checked by the rules);
+  /// the employee is signed out the next time the app checks the account.
+  Future<void> setActive(String id, bool active) async {
+    final m = byId(id);
+    if (m == null) return;
+    await _repo.update(
+      id,
+      m.copyWith(active: active),
+      change: active ? 'activated' : 'deactivated',
+    );
+  }
+
+  /// Creates the login and the employee document. Returns the new uid.
+  Future<String> createEmployee(StaffMember m) => _repo.create(m);
+
+  /// Placeholder id for a draft that is not created yet.
+  String nextId() => 'new';
 }

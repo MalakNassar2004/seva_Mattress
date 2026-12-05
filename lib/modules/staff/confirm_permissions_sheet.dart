@@ -7,7 +7,6 @@ import '../../app/widgets/app_widgets.dart';
 import '../../app/widgets/owner_widgets.dart';
 import '../../app/widgets/shared_widgets.dart';
 import 'permissions_controller.dart';
-import 'staff_mock.dart';
 import 'staff_models.dart';
 
 /// Bottom sheet: "Confirm Permission Changes". Lists exactly what will
@@ -99,7 +98,7 @@ class ConfirmPermissionsSheet extends StatelessWidget {
                   text: member.name,
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
-                TextSpan(text: ' (${member.role.label} · #${member.id})'),
+                TextSpan(text: ' (${member.role.label} · ${member.email})'),
               ],
             ),
             style: TextStyle(
@@ -178,7 +177,7 @@ class ConfirmPermissionsSheet extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'This change is permanently recorded in the audit log '
-                    'under Owner PIN ${StaffMock.ownerPin}.',
+                    'under your name.',
                     style: TextStyle(
                       fontSize: 11.5.sp,
                       fontWeight: FontWeight.w600,

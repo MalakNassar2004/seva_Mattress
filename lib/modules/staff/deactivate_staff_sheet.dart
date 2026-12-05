@@ -6,7 +6,6 @@ import '../../app/theme/app_colors_extra.dart';
 import '../../app/widgets/owner_widgets.dart';
 import '../../app/widgets/page_widgets.dart';
 import '../../app/widgets/shared_widgets.dart';
-import 'staff_mock.dart';
 import 'staff_models.dart';
 
 /// Bottom sheet: "Deactivate Sara Lee?". Returns true when the owner
@@ -107,9 +106,7 @@ class DeactivateStaffSheet extends StatelessWidget {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      '$first will be signed out of all devices immediately. '
-                      'Active register sessions will lock and the POS PIN '
-                      'will be revoked.',
+                      '$first will no longer be able to sign in to the app.',
                       style: TextStyle(
                         fontSize: 13.5.sp,
                         height: 1.4,
@@ -127,8 +124,7 @@ class DeactivateStaffSheet extends StatelessWidget {
           _buildConsequences(),
           SizedBox(height: 14.h),
           AuditNote(
-            'This action is recorded in the audit log under Owner PIN '
-            '${StaffMock.ownerPin}.',
+            'This action is recorded in the audit log under your name.',
             icon: Icons.lock_outline,
           ),
           SizedBox(height: 4.h),
@@ -180,7 +176,7 @@ class DeactivateStaffSheet extends StatelessWidget {
                     ),
                     SizedBox(height: 2.h),
                     Text(
-                      'Employee ID: #${m.id} · ${StaffMock.store}',
+                      m.email,
                       style: TextStyle(
                         fontSize: 11.5.sp,
                         color: AppColors.grey,
@@ -286,11 +282,11 @@ class DeactivateStaffSheet extends StatelessWidget {
           ),
           line(
             Icons.power_settings_new,
-            'Signed out of every terminal and mobile session',
+            'Cannot sign in to the app',
           ),
           line(
             Icons.assignment_ind_outlined,
-            'Pending approval requests will be reassigned to Owner',
+            'The account stays in the team list as Deactivated',
           ),
           line(
             Icons.verified_user_outlined,

@@ -11,7 +11,6 @@ import '../../app/widgets/page_widgets.dart';
 import '../../app/widgets/shared_widgets.dart';
 import '../owner_shell/owner_shell_controller.dart';
 import 'staff_controller.dart';
-import 'staff_mock.dart';
 import 'staff_models.dart';
 import 'staff_widgets.dart';
 
@@ -85,7 +84,7 @@ class StaffView extends GetView<StaffController> {
             const Flexible(
               flex: 4,
               child: StatusPill(
-                text: StaffMock.store,
+                text: 'Seva Mattress',
                 icon: Icons.storefront_outlined,
                 fg: AppColors.textDark,
                 bg: AppColors.white,
@@ -95,7 +94,7 @@ class StaffView extends GetView<StaffController> {
             ),
             SizedBox(width: 6.w),
             const StatusPill(
-              text: 'PCI L1',
+              text: 'Owner',
               icon: Icons.lock,
               fg: AppColors.deepBlue,
               bg: AppColors.white,
@@ -107,7 +106,7 @@ class StaffView extends GetView<StaffController> {
         SizedBox(height: 14.h),
         PageTitle(
           title: 'Staff',
-          subtitle: 'Team Directory & Access Management · Surrey, BC',
+          subtitle: 'Team Directory & Access Management',
           badge: StatusPill(
             text: '${controller.store.staff.length} Members',
             fg: AppColors.deepBlue,
@@ -332,7 +331,7 @@ class StaffView extends GetView<StaffController> {
             ),
             SizedBox(height: 12.h),
             Text(
-              'No employees match',
+              controller.store.error.value ?? 'No employees match',
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w600,

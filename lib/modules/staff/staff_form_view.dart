@@ -9,7 +9,6 @@ import '../../app/widgets/owner_widgets.dart';
 import '../../app/widgets/page_widgets.dart';
 import '../../app/widgets/shared_widgets.dart';
 import 'staff_form_controller.dart';
-import 'staff_mock.dart';
 import 'staff_models.dart';
 
 /// Add / Edit Staff.
@@ -49,10 +48,7 @@ class StaffFormView extends GetView<StaffFormController> {
                       );
                     }),
                     SizedBox(height: 16.h),
-                    const AuditNote(
-                      'This action is logged under Owner PIN '
-                      '${StaffMock.ownerPin}.',
-                    ),
+                    const AuditNote('This action is recorded in the audit log.'),
                     if (controller.isEdit &&
                         (controller.editing?.active ?? false)) ...[
                       SizedBox(height: 16.h),
@@ -120,7 +116,7 @@ class StaffFormView extends GetView<StaffFormController> {
           ),
         ),
         const StatusPill(
-          text: 'Surrey POS',
+          text: 'Owner',
           icon: Icons.shield,
           fg: AppColors.deepBlue,
           bg: AppColorsExtra.chipGrey,
@@ -282,8 +278,6 @@ class StaffFormView extends GetView<StaffFormController> {
 
   // ---------------- Access ----------------
   Widget _buildAccessCard() {
-    final visible = controller.pinVisible.value;
-    final pin = controller.pin.value;
     final isActive = controller.active.value;
     return SectionCard(
       child: Column(
@@ -299,7 +293,7 @@ class StaffFormView extends GetView<StaffFormController> {
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
-                  Icons.dialpad,
+                  Icons.lock_outline,
                   size: 18.sp,
                   color: AppColors.primaryBlue,
                 ),
@@ -310,7 +304,7 @@ class StaffFormView extends GetView<StaffFormController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Access & POS PIN',
+                      'Access',
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w800,
@@ -318,87 +312,15 @@ class StaffFormView extends GetView<StaffFormController> {
                       ),
                     ),
                     Text(
-                      'Sign-in credentials for terminals & mobile',
+                      'The employee signs in with the work email',
                       style: TextStyle(fontSize: 12.sp, color: AppColors.grey),
                     ),
                   ],
                 ),
               ),
-              Icon(Icons.lock_outline, size: 20.sp, color: AppColors.grey),
             ],
           ),
-          SizedBox(height: 16.h),
-          Text(
-            'Temporary PIN (24h validity)',
-            style: TextStyle(
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textDark,
-            ),
-          ),
-          SizedBox(height: 6.h),
-          Row(
-            children: [
-              Expanded(
-                child: Container(
-                  height: 50.h,
-                  padding: EdgeInsets.only(left: 14.w, right: 6.w),
-                  decoration: BoxDecoration(
-                    color: AppColorsExtra.panelGrey,
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(color: AppColorsExtra.panelBorder),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          visible
-                              ? pin.split('').join('  ')
-                              : '•  •  •  •  •  •',
-                          style: TextStyle(
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.w700,
-                            fontFamily: 'monospace',
-                            color: AppColors.textDark,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: controller.togglePinVisible,
-                        visualDensity: VisualDensity.compact,
-                        icon: Icon(
-                          visible
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          size: 20.sp,
-                          color: AppColors.grey,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(width: 8.w),
-              SoftButton(
-                label: 'Generate',
-                icon: Icons.refresh,
-                height: 50,
-                radius: 12,
-                onTap: controller.generatePin,
-              ),
-            ],
-          ),
-          SizedBox(height: 6.h),
-          Text(
-            'The temporary PIN expires in 24 hours. The employee sets a '
-            'permanent PIN and password at first sign-in.',
-            style: TextStyle(
-              fontSize: 11.5.sp,
-              height: 1.35,
-              color: AppColors.grey,
-            ),
-          ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 14.h),
           const Divider(color: AppColorsExtra.panelBorder),
           SizedBox(height: 10.h),
           Row(
@@ -557,7 +479,6 @@ class StaffFormView extends GetView<StaffFormController> {
                   ),
                 ),
               ),
-              const Caption('Quick invite', color: AppColors.deepBlue),
             ],
           ),
           SizedBox(height: 12.h),
@@ -575,7 +496,7 @@ class StaffFormView extends GetView<StaffFormController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Credentials',
+                        'Sign-in email',
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: AppColors.grey,
@@ -587,7 +508,6 @@ class StaffFormView extends GetView<StaffFormController> {
                         style: TextStyle(
                           fontSize: 12.5.sp,
                           fontWeight: FontWeight.w700,
-                          fontFamily: 'monospace',
                           color: AppColors.textDark,
                         ),
                       ),
@@ -609,8 +529,8 @@ class StaffFormView extends GetView<StaffFormController> {
           ),
           SizedBox(height: 10.h),
           Text(
-            'Share credentials securely. The employee sets a new password '
-            'at first sign-in.',
+            'A password-reset email was sent to this address. The employee '
+            'chooses their own password.',
             style: TextStyle(
               fontSize: 12.sp,
               height: 1.35,

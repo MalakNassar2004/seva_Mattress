@@ -10,7 +10,6 @@ import '../../app/widgets/owner_widgets.dart';
 import '../../app/widgets/page_widgets.dart';
 import '../../app/widgets/shared_widgets.dart';
 import 'permissions_controller.dart';
-import 'staff_mock.dart';
 import 'staff_models.dart';
 import 'staff_widgets.dart';
 
@@ -54,7 +53,7 @@ class PermissionsView extends GetView<PermissionsController> {
                       SizedBox(height: 12.h),
                     ],
                     const AuditNote(
-                      'PCI-DSS Level 1 Encrypted · Role Governance',
+                      'Role Governance',
                     ),
                   ],
                 ),
@@ -75,7 +74,7 @@ class PermissionsView extends GetView<PermissionsController> {
         SizedBox(width: 12.w),
         Expanded(
           child: Text(
-            '${StaffMock.store} · CAD',
+            'Team · CAD',
             textAlign: TextAlign.right,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -129,7 +128,7 @@ class PermissionsView extends GetView<PermissionsController> {
                     ),
                     SizedBox(height: 3.h),
                     Text(
-                      '#${m.id} · ${StaffMock.store}',
+                      m.email,
                       style: TextStyle(
                         fontSize: 12.sp,
                         color: AppColors.textDark.withValues(alpha: 0.7),
