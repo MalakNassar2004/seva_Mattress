@@ -44,6 +44,7 @@ import '../../modules/staff/staff_view.dart';
 import '../../modules/splash/splash_binding.dart';
 import '../../modules/splash/splash_view.dart';
 import 'app_routes.dart';
+import 'cashier_pages.dart';
 
 class AppPages {
   AppPages._();
@@ -248,5 +249,8 @@ class AppPages {
       binding: TransactionDetailBinding(),
       transition: _transition,
     ),
+
+    // ---------------- Cashier role ----------------
+    ...CashierPages.pages,
   ];
 }
