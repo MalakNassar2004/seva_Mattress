@@ -193,12 +193,15 @@ class C0PinView extends StatelessWidget {
         children: [
           Icon(Icons.error_outline, size: 16.sp, color: AppColors.danger),
           SizedBox(width: 6.w),
-          Text(
-            MockAuth.pinWrongMessage,
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w600,
-              color: AppColors.danger,
+          Flexible(
+            child: Text(
+              MockAuth.pinWrongMessage,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.danger,
+              ),
             ),
           ),
         ],
