@@ -1196,20 +1196,24 @@ class OptionChip extends StatelessWidget {
         child: Container(
           height: 44.h,
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          alignment: Alignment.center,
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(30.r),
             border: Border.all(color: border, width: selected ? 1.6 : 1),
           ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-              color: fg,
-              decoration: disabled ? TextDecoration.lineThrough : null,
-              decorationColor: fg,
+          // widthFactor 1 = hug the label. (Container.alignment would make
+          // the chip stretch to the full Wrap width.)
+          child: Center(
+            widthFactor: 1,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                color: fg,
+                decoration: disabled ? TextDecoration.lineThrough : null,
+                decorationColor: fg,
+              ),
             ),
           ),
         ),
