@@ -579,6 +579,36 @@ class MockCheckout {
 }
 
 // ---------------------------------------------------------------------------
+// C8 — Card terminal status
+// ---------------------------------------------------------------------------
+class MockTerminal {
+  MockTerminal._();
+
+  static const String title = 'Card payment';
+  static const String deviceChip =
+      '${MockCashier.cardReader} · ${MockCashier.terminalName}';
+  static const String amount = MockCart.total;
+
+  static const String waitingTitle =
+      'Present card on the ${MockCashier.cardReader}';
+  static const String waitingSub = 'Tap, insert or swipe. Waiting for card…';
+
+  static const String approvedTitle = 'Payment approved';
+  static const String reference = 'TXN-883104';
+  static const String approvedCard = 'Visa •••• 4417';
+
+  static const String declinedTitle = 'Card declined';
+  static const String declinedReason = 'Insufficient funds';
+
+  static const String lostTitle = 'Connection lost';
+  static const String lostWarning =
+      'Do not charge again. Check the transaction status first.';
+  static const String lostSub =
+      'The ${MockCashier.cardReader} stopped responding during the payment. '
+      'The card may or may not have been charged.';
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

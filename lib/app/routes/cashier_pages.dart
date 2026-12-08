@@ -8,6 +8,7 @@ import '../../modules/cashier/c4_custom_size/c4_custom_size_view.dart';
 import '../../modules/cashier/c5_cart/c5_cart_view.dart';
 import '../../modules/cashier/c6_customer_picker/c6_customer_picker_sheet.dart';
 import '../../modules/cashier/c7_checkout/c7_checkout_view.dart';
+import '../../modules/cashier/c8_terminal/c8_terminal_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -191,15 +192,27 @@ class CashierPages {
         transition: _variant,
       ),
 
+    // ---------------- C8 Card terminal (full-screen sheet) ----------------
+    GetPage(
+      name: CashierRoutes.terminal,
+      page: () => const C8TerminalView(),
+      transition: Transition.downToUp,
+    ),
+    for (final (route, v) in [
+      (CashierRoutes.terminalApproved, C8TerminalVariant.approved),
+      (CashierRoutes.terminalDeclined, C8TerminalVariant.declined),
+      (CashierRoutes.terminalConnectionLost, C8TerminalVariant.connectionLost),
+    ])
+      GetPage(
+        name: route,
+        page: () => C8TerminalView(variant: v),
+        transition: _variant,
+      ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
       page: () => const CashierPlaceholderView(title: 'C16 Manager approval'),
-      transition: _push,
-    ),
-    GetPage(
-      name: CashierRoutes.terminal,
-      page: () => const CashierPlaceholderView(title: 'C8 Card terminal'),
       transition: _push,
     ),
     GetPage(

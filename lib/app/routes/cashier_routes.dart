@@ -65,6 +65,10 @@ abstract class CashierRoutes {
   /// Collect balance mode (from C11 / C13).
   static const String checkoutBalance = '/cashier/checkout/balance';
   static const String terminal = '/cashier/terminal'; // C8
+  static const String terminalApproved = '/cashier/terminal/approved';
+  static const String terminalDeclined = '/cashier/terminal/declined';
+  static const String terminalConnectionLost =
+      '/cashier/terminal/connection-lost';
   static const String saleComplete = '/cashier/sale-complete'; // C9
   static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10
