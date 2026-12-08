@@ -102,8 +102,9 @@ class C2SellView extends StatelessWidget {
                           SizedBox(height: 14.h),
                           CashierSearchField(
                             hint: MockSell.searchHint,
-                            initialValue:
-                                _noResults ? MockSell.noResultsQuery : null,
+                            initialValue: _noResults
+                                ? MockSell.noResultsQuery
+                                : null,
                             onChanged: onSearchChanged,
                             onClear: onClearSearchPressed,
                             onScan: onScanPressed,
@@ -151,56 +152,62 @@ class C2SellView extends StatelessWidget {
         Semantics(
           button: true,
           label: 'Cart, ${MockSell.cartCount} items',
-          child: Material(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(30.r),
-            child: InkWell(
-              onTap: onCartChipPressed,
+          // Shadow outside the Material so it never tints the chip face.
+          child: DecoratedBox(
+            decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30.r),
-              child: Container(
-                height: 44.h,
-                padding: EdgeInsets.fromLTRB(14.w, 0, 6.w, 0),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  border: Border.all(color: AppColors.border),
-                  boxShadow: AppShadows.small,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.shopping_cart_outlined,
-                      size: 20.sp,
-                      color: AppColors.deepBlue,
-                    ),
-                    SizedBox(width: 6.w),
-                    Text(
-                      'Cart',
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w700,
+              boxShadow: AppShadows.small,
+            ),
+            child: Material(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(30.r),
+              child: InkWell(
+                onTap: onCartChipPressed,
+                borderRadius: BorderRadius.circular(30.r),
+                child: Container(
+                  height: 44.h,
+                  padding: EdgeInsets.fromLTRB(14.w, 0, 6.w, 0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.r),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.shopping_cart_outlined,
+                        size: 20.sp,
                         color: AppColors.deepBlue,
                       ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Container(
-                      width: 28.w,
-                      height: 28.w,
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primaryBlue,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(
-                        MockSell.cartCount,
+                      SizedBox(width: 6.w),
+                      Text(
+                        'Cart',
                         style: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.white,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.deepBlue,
                         ),
                       ),
-                    ),
-                  ],
+                      SizedBox(width: 8.w),
+                      Container(
+                        width: 28.w,
+                        height: 28.w,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(
+                          color: AppColors.primaryBlue,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Text(
+                          MockSell.cartCount,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -239,10 +246,8 @@ class C2SellView extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
       itemCount: items.length,
       separatorBuilder: (_, _) => SizedBox(height: 12.h),
-      itemBuilder: (_, i) => _ProductCard(
-        item: items[i],
-        onTap: () => onProductPressed(items[i]),
-      ),
+      itemBuilder: (_, i) =>
+          _ProductCard(item: items[i], onTap: () => onProductPressed(items[i])),
     );
   }
 

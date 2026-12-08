@@ -338,25 +338,31 @@ class CashierKey extends StatelessWidget {
       button: true,
       label: semanticLabel,
       enabled: !disabled,
-      child: Material(
-        color: filled
-            ? (disabled ? AppColorsExtra.panelGrey : AppColors.white)
-            : Colors.transparent,
-        borderRadius: radius,
-        child: InkWell(
-          onTap: disabled ? null : onTap,
+      // Shadow lives outside the Material so it never tints the key face.
+      child: DecoratedBox(
+        decoration: BoxDecoration(
           borderRadius: radius,
-          child: Container(
-            height: 60.h,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              border: filled
-                  ? Border.all(color: AppColors.border.withValues(alpha: 0.7))
-                  : null,
-              boxShadow: filled && !disabled ? AppShadows.small : null,
+          boxShadow: filled && !disabled ? AppShadows.small : null,
+        ),
+        child: Material(
+          color: filled
+              ? (disabled ? AppColorsExtra.panelGrey : AppColors.white)
+              : Colors.transparent,
+          borderRadius: radius,
+          child: InkWell(
+            onTap: disabled ? null : onTap,
+            borderRadius: radius,
+            child: Container(
+              height: 60.h,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                border: filled
+                    ? Border.all(color: AppColors.border.withValues(alpha: 0.7))
+                    : null,
+              ),
+              child: child,
             ),
-            child: child,
           ),
         ),
       ),
@@ -1320,37 +1326,42 @@ class CashierTopBar extends StatelessWidget {
         Semantics(
           button: true,
           label: 'Back',
-          child: Material(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(30.r),
-            child: InkWell(
-              onTap: onBack,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30.r),
-              child: Container(
-                height: 44.h,
-                padding: EdgeInsets.fromLTRB(8.w, 0, 14.w, 0),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  border: Border.all(color: AppColors.border),
-                  boxShadow: AppShadows.small,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.chevron_left_rounded,
-                      size: 22.sp,
-                      color: AppColors.deepBlue,
-                    ),
-                    Text(
-                      backLabel,
-                      style: TextStyle(
-                        fontSize: 13.5.sp,
-                        fontWeight: FontWeight.w700,
+              boxShadow: AppShadows.small,
+            ),
+            child: Material(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(30.r),
+              child: InkWell(
+                onTap: onBack,
+                borderRadius: BorderRadius.circular(30.r),
+                child: Container(
+                  height: 44.h,
+                  padding: EdgeInsets.fromLTRB(8.w, 0, 14.w, 0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.r),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.chevron_left_rounded,
+                        size: 22.sp,
                         color: AppColors.deepBlue,
                       ),
-                    ),
-                  ],
+                      Text(
+                        backLabel,
+                        style: TextStyle(
+                          fontSize: 13.5.sp,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.deepBlue,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
