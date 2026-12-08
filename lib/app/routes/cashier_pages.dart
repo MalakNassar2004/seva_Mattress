@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import '../../modules/cashier/c0_auth/c0_login_view.dart';
 import '../../modules/cashier/c0_auth/c0_pin_view.dart';
 import '../../modules/cashier/c1_home/c1_home_view.dart';
+import '../../modules/cashier/c2_sell/c2_sell_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -68,14 +69,33 @@ class CashierPages {
       transition: _variant,
     ),
 
-    // ---------------- Not built yet (temporary placeholders) ----------------
+    // ---------------- C2 Sell ----------------
     GetPage(
       name: CashierRoutes.sell,
-      page: () => const CashierPlaceholderView(
-        title: 'C2 Sell',
-        tab: CashierTab.sell,
-      ),
+      page: () => const C2SellView(),
       transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.sellLoading,
+      page: () => const C2SellView(variant: C2SellVariant.loading),
+      transition: _variant,
+    ),
+    GetPage(
+      name: CashierRoutes.sellNoResults,
+      page: () => const C2SellView(variant: C2SellVariant.noResults),
+      transition: _variant,
+    ),
+    GetPage(
+      name: CashierRoutes.sellOffline,
+      page: () => const C2SellView(variant: C2SellVariant.offline),
+      transition: _variant,
+    ),
+
+    // ---------------- Not built yet (temporary placeholders) ----------------
+    GetPage(
+      name: CashierRoutes.cart,
+      page: () => const CashierPlaceholderView(title: 'C5 Cart'),
+      transition: _push,
     ),
     GetPage(
       name: CashierRoutes.orders,

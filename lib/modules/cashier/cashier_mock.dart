@@ -204,6 +204,85 @@ class MockProducts {
 }
 
 // ---------------------------------------------------------------------------
+// C2 — Sell (product search)
+// ---------------------------------------------------------------------------
+enum MockCategory { mattress, pillow, protector, accessory }
+
+enum MockStock { inStock, low, out }
+
+class MockSellItem {
+  const MockSellItem({
+    required this.product,
+    required this.model,
+    required this.category,
+    required this.stock,
+    required this.stockLabel,
+    required this.sizes,
+    this.allowsCustomSize = false,
+  });
+
+  final MockProduct product;
+  final String model;
+  final MockCategory category;
+  final MockStock stock;
+  final String stockLabel;
+  final List<String> sizes;
+  final bool allowsCustomSize;
+}
+
+class MockSell {
+  MockSell._();
+
+  static const String title = 'Sell';
+  static const String cartCount = '2';
+  static const String searchHint = 'Search name, SKU, model or size';
+  static const List<String> categories = [
+    'All',
+    'Mattresses',
+    'Pillows',
+    'Protectors',
+    'Accessories',
+    'Custom-size',
+  ];
+  static const int selectedCategory = 0;
+
+  static const String viewCartLabel =
+      'View cart · ${MockCart.itemCount} items · ${MockCart.subtotal}';
+
+  /// Static query shown in the "no results" frame.
+  static const String noResultsQuery = 'xyz';
+
+  static const List<MockSellItem> items = [
+    MockSellItem(
+      product: MockProducts.hybridQueen,
+      model: 'Hybrid Luxury · 12 in',
+      category: MockCategory.mattress,
+      stock: MockStock.inStock,
+      stockLabel: 'In stock · 6 units',
+      sizes: ['Twin', 'Full', 'Queen', 'King', 'Cal King'],
+      allowsCustomSize: true,
+    ),
+    MockSellItem(
+      product: MockProducts.bambooPillow,
+      model: 'Organic Bamboo · Standard',
+      category: MockCategory.pillow,
+      stock: MockStock.low,
+      stockLabel: 'Low · 2 left',
+      sizes: ['Standard', 'Queen', 'King'],
+    ),
+    MockSellItem(
+      product: MockProducts.latexKing,
+      model: 'Natural Latex · 11 in',
+      category: MockCategory.mattress,
+      stock: MockStock.out,
+      stockLabel: 'Out of stock',
+      sizes: ['Queen', 'King', 'Cal King'],
+      allowsCustomSize: true,
+    ),
+  ];
+}
+
+// ---------------------------------------------------------------------------
 // Standard cart (Queen + Pillow) — static values, never calculated
 // ---------------------------------------------------------------------------
 class MockCart {

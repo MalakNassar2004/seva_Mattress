@@ -19,11 +19,15 @@ abstract class CashierRoutes {
 
   // ---------------- Other tabs ----------------
   static const String sell = '/cashier/sell'; // C2
+  static const String sellLoading = '/cashier/sell/loading';
+  static const String sellNoResults = '/cashier/sell/no-results';
+  static const String sellOffline = '/cashier/sell/offline';
   static const String orders = '/cashier/orders'; // C13
   static const String customers = '/cashier/customers'; // C14
   static const String more = '/cashier/more'; // C17
 
   // ---------------- Pushed screens ----------------
+  static const String cart = '/cashier/cart'; // C5
   static const String heldCarts = '/cashier/held-carts'; // C10
   static const String productLookup = '/cashier/product-lookup'; // C15
   static const String invoices = '/cashier/invoices'; // C11 list

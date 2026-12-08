@@ -540,3 +540,277 @@ class InvoiceStatusChip extends StatelessWidget {
     };
   }
 }
+
+// ---------------------------------------------------------------------------
+// Search field: search icon left, optional clear, scan button right (44 px).
+// [initialValue] lets a static frame show a typed query (e.g. no results).
+// ---------------------------------------------------------------------------
+class CashierSearchField extends StatelessWidget {
+  const CashierSearchField({
+    super.key,
+    required this.hint,
+    this.initialValue,
+    this.onChanged,
+    this.onClear,
+    this.onScan,
+  });
+
+  final String hint;
+  final String? initialValue;
+  final ValueChanged<String>? onChanged;
+  final VoidCallback? onClear;
+  final VoidCallback? onScan;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasText = (initialValue ?? '').isNotEmpty;
+    return Container(
+      height: 52.h,
+      padding: EdgeInsets.only(left: 14.w, right: 4.w),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppShadows.small,
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.search_rounded, size: 22.sp, color: AppColors.grey),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: TextFormField(
+              initialValue: initialValue,
+              onChanged: onChanged,
+              textInputAction: TextInputAction.search,
+              style: TextStyle(fontSize: 14.sp, color: AppColors.textDark),
+              decoration: InputDecoration(
+                isDense: true,
+                border: InputBorder.none,
+                hintText: hint,
+                hintStyle: TextStyle(
+                  fontSize: 13.5.sp,
+                  color: AppColors.greyLight,
+                ),
+              ),
+            ),
+          ),
+          if (hasText && onClear != null)
+            _SquareIconButton(
+              icon: Icons.cancel_rounded,
+              tooltip: 'Clear search',
+              onTap: onClear!,
+              plain: true,
+            ),
+          if (onScan != null)
+            _SquareIconButton(
+              icon: Icons.qr_code_scanner_rounded,
+              tooltip: 'Scan barcode',
+              onTap: onScan!,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SquareIconButton extends StatelessWidget {
+  const _SquareIconButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+    this.plain = false,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+  final bool plain;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 24.r,
+        child: SizedBox(
+          width: 44.w,
+          height: 44.w,
+          child: Center(
+            child: Container(
+              width: 34.w,
+              height: 34.w,
+              decoration: plain
+                  ? null
+                  : BoxDecoration(
+                      color: AppColors.lightBlue,
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+              child: Icon(
+                icon,
+                size: plain ? 20.sp : 19.sp,
+                color: plain ? AppColors.greyLight : AppColors.deepBlue,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Horizontal category chips. Active = solid primary blue. Each chip has a
+// 44 px tall tap area.
+// ---------------------------------------------------------------------------
+class CashierChipBar extends StatelessWidget {
+  const CashierChipBar({
+    super.key,
+    required this.labels,
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final List<String> labels;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 44.h,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
+        itemCount: labels.length,
+        separatorBuilder: (_, _) => SizedBox(width: 8.w),
+        itemBuilder: (_, i) {
+          final active = i == selectedIndex;
+          return Semantics(
+            button: true,
+            selected: active,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => onSelected(i),
+              child: Center(
+                child: Container(
+                  height: 36.h,
+                  padding: EdgeInsets.symmetric(horizontal: 14.w),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: active ? AppColors.primaryBlue : AppColors.white,
+                    borderRadius: BorderRadius.circular(30.r),
+                    border: Border.all(
+                      color: active ? AppColors.primaryBlue : AppColors.border,
+                    ),
+                  ),
+                  child: Text(
+                    labels[i],
+                    style: TextStyle(
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w700,
+                      color: active ? AppColors.white : AppColors.textDark,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Availability chip: In stock (success) / Low (warning) / Out (danger).
+class StockChip extends StatelessWidget {
+  const StockChip({super.key, required this.stock, required this.label});
+
+  final MockStock stock;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (stock) {
+      MockStock.inStock => StatusChip(
+        label: label,
+        fg: AppColors.success,
+        bg: const Color(0xFFE7F6EC),
+        icon: Icons.check_circle_outline_rounded,
+      ),
+      MockStock.low => StatusChip(
+        label: label,
+        fg: AppColors.warning,
+        bg: const Color(0xFFFEF3E2),
+        border: AppColorsExtra.warningBorder,
+        icon: Icons.error_outline_rounded,
+      ),
+      MockStock.out => StatusChip(
+        label: label,
+        fg: AppColors.danger,
+        bg: const Color(0xFFFDECEC),
+        border: AppColorsExtra.dangerBorder,
+        icon: Icons.remove_circle_outline_rounded,
+      ),
+    };
+  }
+}
+
+/// Product thumbnail (no photos yet): soft blue tile with a category icon.
+class ProductThumb extends StatelessWidget {
+  const ProductThumb({super.key, required this.category, this.size = 64});
+
+  final MockCategory category;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = switch (category) {
+      MockCategory.mattress => Icons.bed_outlined,
+      MockCategory.pillow => Icons.cloud_outlined,
+      MockCategory.protector => Icons.shield_outlined,
+      MockCategory.accessory => Icons.category_outlined,
+    };
+    return Container(
+      width: size.w,
+      height: size.w,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16.r),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFE8F0FD), AppColors.lightBlue],
+        ),
+        border: Border.all(color: AppColorsExtra.infoBorder),
+      ),
+      child: Icon(icon, size: (size * 0.45).sp, color: AppColors.deepBlue),
+    );
+  }
+}
+
+/// Small grey size chip ("Queen") — read-only label.
+class SizeTag extends StatelessWidget {
+  const SizeTag(this.label, {super.key});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+      decoration: BoxDecoration(
+        color: AppColorsExtra.panelGrey,
+        borderRadius: BorderRadius.circular(30.r),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11.sp,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textDark,
+        ),
+      ),
+    );
+  }
+}
