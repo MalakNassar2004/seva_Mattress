@@ -48,6 +48,83 @@ class MockAuth {
 }
 
 // ---------------------------------------------------------------------------
+// Invoice status (shared by C1, C11)
+// ---------------------------------------------------------------------------
+enum MockInvoiceStatus { paid, deposit, pendingApproval, refundRequested }
+
+class MockInvoiceRow {
+  const MockInvoiceRow({
+    required this.number,
+    required this.customer,
+    required this.time,
+    required this.status,
+  });
+
+  final String number;
+  final String customer;
+  final String time;
+  final MockInvoiceStatus status;
+}
+
+// ---------------------------------------------------------------------------
+// C1 — Cashier Home
+// ---------------------------------------------------------------------------
+class MockHome {
+  MockHome._();
+
+  static const String greeting = 'Good morning, ${MockCashier.firstName}';
+  static const bool hasNotifications = true;
+
+  static const String readerConnected =
+      '${MockCashier.cardReader} connected';
+  static const String readerDisconnected =
+      '${MockCashier.cardReader} disconnected';
+  static const String readerWarningTitle = 'Card reader not connected';
+  static const String readerWarningBody =
+      'Card payments are paused. Cash and other methods still work.';
+
+  static const String heroTitle = 'Ready to sell';
+  static const String heroSubtitle = 'Scan or search a product to begin.';
+
+  static const String heldCartsBadge = '2';
+
+  static const String salesTodayLabel = 'Sales today';
+  static const String salesTodayVisible = r'$6,482.40';
+  static const String salesTodayVisibleNote = 'If the owner allows';
+  static const String invoicesTodayLabel = 'Invoices issued today';
+  static const String invoicesToday = '7';
+  static const String lastSaleLabel = 'Last sale';
+  static const String lastSale = '10:42 AM';
+
+  static const List<MockInvoiceRow> recentInvoices = [
+    MockInvoiceRow(
+      number: '#SM-10485',
+      customer: 'David Thompson',
+      time: '10:42 AM',
+      status: MockInvoiceStatus.deposit,
+    ),
+    MockInvoiceRow(
+      number: '#SM-10484',
+      customer: 'Elena Rostova',
+      time: '10:05 AM',
+      status: MockInvoiceStatus.paid,
+    ),
+    MockInvoiceRow(
+      number: '#SM-10483',
+      customer: 'Walk-in customer',
+      time: '9:48 AM',
+      status: MockInvoiceStatus.pendingApproval,
+    ),
+    MockInvoiceRow(
+      number: '#SM-10482',
+      customer: 'David Thompson',
+      time: '9:20 AM',
+      status: MockInvoiceStatus.paid,
+    ),
+  ];
+}
+
+// ---------------------------------------------------------------------------
 // Customers
 // ---------------------------------------------------------------------------
 class MockCustomer {

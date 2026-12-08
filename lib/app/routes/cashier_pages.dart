@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import '../../modules/cashier/c0_auth/c0_login_view.dart';
 import '../../modules/cashier/c0_auth/c0_pin_view.dart';
+import '../../modules/cashier/c1_home/c1_home_view.dart';
+import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
 
@@ -9,37 +11,115 @@ import 'cashier_routes.dart';
 class CashierPages {
   CashierPages._();
 
-  static const Transition _transition = Transition.cupertino;
+  static const Transition _push = Transition.cupertino;
+
+  /// Tab roots and static state variants swap without a slide.
+  static const Transition _tab = Transition.fadeIn;
+  static const Transition _variant = Transition.noTransition;
 
   static final List<GetPage> pages = [
     // ---------------- C0 Login + PIN ----------------
     GetPage(
       name: CashierRoutes.login,
       page: () => const C0LoginView(),
-      transition: _transition,
+      transition: _push,
     ),
     GetPage(
       name: CashierRoutes.pin,
       page: () => const C0PinView(),
-      transition: _transition,
+      transition: _push,
     ),
     GetPage(
       name: CashierRoutes.pinWrong,
       page: () => const C0PinView(variant: C0PinVariant.wrongPin),
-      transition: Transition.noTransition,
+      transition: _variant,
     ),
     GetPage(
       name: CashierRoutes.pinLocked,
       page: () => const C0PinView(variant: C0PinVariant.locked),
-      transition: Transition.noTransition,
+      transition: _variant,
     ),
 
     // ---------------- C1 Home ----------------
-    // Temporary placeholder; replaced by C1HomeView when C1 is built.
     GetPage(
       name: CashierRoutes.home,
-      page: () => const CashierPlaceholderView(title: 'C1 Cashier Home'),
-      transition: _transition,
+      page: () => const C1HomeView(),
+      transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.homeShiftVisible,
+      page: () => const C1HomeView(variant: C1HomeVariant.shiftVisible),
+      transition: _variant,
+    ),
+    GetPage(
+      name: CashierRoutes.homeLoading,
+      page: () => const C1HomeView(variant: C1HomeVariant.loading),
+      transition: _variant,
+    ),
+    GetPage(
+      name: CashierRoutes.homeOffline,
+      page: () => const C1HomeView(variant: C1HomeVariant.offline),
+      transition: _variant,
+    ),
+    GetPage(
+      name: CashierRoutes.homeTerminalDisconnected,
+      page: () =>
+          const C1HomeView(variant: C1HomeVariant.terminalDisconnected),
+      transition: _variant,
+    ),
+
+    // ---------------- Not built yet (temporary placeholders) ----------------
+    GetPage(
+      name: CashierRoutes.sell,
+      page: () => const CashierPlaceholderView(
+        title: 'C2 Sell',
+        tab: CashierTab.sell,
+      ),
+      transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.orders,
+      page: () => const CashierPlaceholderView(
+        title: 'C13 Orders',
+        tab: CashierTab.orders,
+      ),
+      transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.customers,
+      page: () => const CashierPlaceholderView(
+        title: 'C14 Customers',
+        tab: CashierTab.customers,
+      ),
+      transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.more,
+      page: () => const CashierPlaceholderView(
+        title: 'C17 More',
+        tab: CashierTab.more,
+      ),
+      transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.heldCarts,
+      page: () => const CashierPlaceholderView(title: 'C10 Held carts'),
+      transition: _push,
+    ),
+    GetPage(
+      name: CashierRoutes.productLookup,
+      page: () => const CashierPlaceholderView(title: 'C15 Product lookup'),
+      transition: _push,
+    ),
+    GetPage(
+      name: CashierRoutes.invoices,
+      page: () => const CashierPlaceholderView(title: 'C11 Invoices'),
+      transition: _push,
+    ),
+    GetPage(
+      name: CashierRoutes.invoiceDetail,
+      page: () => const CashierPlaceholderView(title: 'C11 Invoice detail'),
+      transition: _push,
     ),
   ];
 }

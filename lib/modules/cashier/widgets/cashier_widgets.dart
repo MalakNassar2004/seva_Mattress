@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_colors_extra.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/widgets/app_widgets.dart';
+import '../cashier_mock.dart';
 
 /// Shared building blocks for the CASHIER screens.
 /// Pure UI: no state, no logic. Every callback is passed in by the screen.
@@ -360,5 +361,182 @@ class StatusChip extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// OFFLINE BANNER pattern: "You are offline. Sales are saved and will sync."
+// ---------------------------------------------------------------------------
+class CashierOfflineBanner extends StatelessWidget {
+  const CashierOfflineBanner({super.key, required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+      decoration: BoxDecoration(
+        color: AppColors.warningBg,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: AppColorsExtra.warningBorder),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.cloud_off_rounded, size: 18.sp, color: AppColors.warning),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                fontSize: 12.5.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColorsExtra.amber,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// RESTRICTED pattern: lock icon + "Hidden by owner" in grey.
+// ---------------------------------------------------------------------------
+class RestrictedValue extends StatelessWidget {
+  const RestrictedValue({super.key, required this.text, this.large = false});
+
+  final String text;
+  final bool large;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: (large ? 30 : 22).w,
+          height: (large ? 30 : 22).w,
+          decoration: BoxDecoration(
+            color: AppColorsExtra.panelGrey,
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Icon(
+            Icons.lock_outline_rounded,
+            size: (large ? 16 : 13).sp,
+            color: AppColors.grey,
+          ),
+        ),
+        SizedBox(width: 8.w),
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: (large ? 15 : 13).sp,
+            fontWeight: FontWeight.w600,
+            color: AppColors.grey,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Section title (16 Bold) with an optional trailing widget.
+class CashierSectionTitle extends StatelessWidget {
+  const CashierSectionTitle(this.text, {super.key, this.trailing});
+
+  final String text;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textDark,
+            ),
+          ),
+        ),
+        ?trailing,
+      ],
+    );
+  }
+}
+
+/// Small blue text link with a ≥44 px touch target.
+class CashierTextLink extends StatelessWidget {
+  const CashierTextLink({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.color = AppColors.primaryBlue,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        minimumSize: Size(44.w, 44.h),
+        padding: EdgeInsets.symmetric(horizontal: 6.w),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 13.sp,
+          fontWeight: FontWeight.w700,
+          color: color,
+        ),
+      ),
+    );
+  }
+}
+
+/// Invoice status chip: Paid = success, Deposit = blue,
+/// Pending approval = warning, Refund requested = danger.
+class InvoiceStatusChip extends StatelessWidget {
+  const InvoiceStatusChip({super.key, required this.status});
+
+  final MockInvoiceStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (status) {
+      MockInvoiceStatus.paid => const StatusChip(
+        label: 'Paid',
+        fg: AppColors.success,
+        bg: Color(0xFFE7F6EC),
+      ),
+      MockInvoiceStatus.deposit => const StatusChip(
+        label: 'Deposit',
+        fg: AppColors.deepBlue,
+        bg: AppColors.lightBlue,
+      ),
+      MockInvoiceStatus.pendingApproval => const StatusChip(
+        label: 'Pending approval',
+        fg: AppColors.warning,
+        bg: Color(0xFFFEF3E2),
+        border: AppColorsExtra.warningBorder,
+      ),
+      MockInvoiceStatus.refundRequested => const StatusChip(
+        label: 'Refund requested',
+        fg: AppColors.danger,
+        bg: Color(0xFFFDECEC),
+        border: AppColorsExtra.dangerBorder,
+      ),
+    };
   }
 }
