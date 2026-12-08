@@ -1002,17 +1002,28 @@ class CashierPrimaryButton extends StatelessWidget {
 // static frame (see CashierSheetOverlay).
 // ---------------------------------------------------------------------------
 class CashierSheet extends StatelessWidget {
-  const CashierSheet({super.key, required this.child, this.footer});
+  const CashierSheet({
+    super.key,
+    required this.child,
+    this.footer,
+    this.heightFactor,
+  });
 
   final Widget child;
   final Widget? footer;
 
+  /// Fixed height as a share of the screen. When set, [child] fills the
+  /// space without an outer scroll view (use for tabbed sheets).
+  final double? heightFactor;
+
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
+    final fixed = heightFactor != null;
     return Padding(
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       child: Container(
+        height: fixed ? media.size.height * heightFactor! : null,
         constraints: BoxConstraints(maxHeight: media.size.height * 0.92),
         decoration: BoxDecoration(
           color: AppColors.white,
@@ -1037,14 +1048,17 @@ class CashierSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4.r),
               ),
             ),
-            Flexible(
-              child: SingleChildScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
-                child: child,
+            if (fixed)
+              Expanded(child: child)
+            else
+              Flexible(
+                child: SingleChildScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+                  child: child,
+                ),
               ),
-            ),
             if (footer != null)
               Container(
                 padding: EdgeInsets.fromLTRB(

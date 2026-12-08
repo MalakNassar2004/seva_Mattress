@@ -75,8 +75,7 @@ class MockHome {
   static const String greeting = 'Good morning, ${MockCashier.firstName}';
   static const bool hasNotifications = true;
 
-  static const String readerConnected =
-      '${MockCashier.cardReader} connected';
+  static const String readerConnected = '${MockCashier.cardReader} connected';
   static const String readerDisconnected =
       '${MockCashier.cardReader} disconnected';
   static const String readerWarningTitle = 'Card reader not connected';
@@ -310,8 +309,7 @@ class MockAddToCart {
   static const String discountHint = '0';
   static const String discountHelper = 'Max 10% for your role';
   static const String discountOver = '15';
-  static const String discountOverWarning =
-      '15% is above your 10% limit';
+  static const String discountOverWarning = '15% is above your 10% limit';
 
   static const String noteHint = 'e.g. Deliver with frame, gift wrap';
 }
@@ -470,6 +468,42 @@ class MockCartScreen {
       'All 2 items and the selected customer will be removed from this sale.';
 
   static const String heldToast = 'Cart held · find it in Held carts';
+}
+
+// ---------------------------------------------------------------------------
+// C6 — Customer picker + Add customer (sheet)
+// ---------------------------------------------------------------------------
+class MockCustomerPicker {
+  MockCustomerPicker._();
+
+  static const String title = 'Customer';
+  static const List<String> tabs = ['Find customer', 'New customer'];
+
+  static const String searchHint = 'Name, phone or email';
+  static const String noResultsQuery = 'Marcus Lee';
+  static const String noResults = 'No customer found';
+
+  /// Only what the order needs — no spend, no credit.
+  static const List<MockCustomer> results = MockCustomers.all;
+
+  static const String nameHint = 'e.g. Elena Rostova';
+  static const String phoneHint = '(604) 555-0123';
+  static const String emailHint = 'name@email.com';
+  static const String streetHint = 'Street address';
+  static const String cityHint = 'Surrey';
+  static const String postalHint = 'V3T 1A1';
+  static const String accessHint = 'Gate code, elevator, parking…';
+  static const String defaultAddressLabel = 'Set as default address';
+
+  // "New customer" inline-error frame
+  static const String errName = 'Elena Rostova';
+  static const String errPhone = '(604) 555-0187';
+  static const String errEmail = 'elena.rostova@email';
+  static const String errEmailMessage = 'Enter a valid email address';
+  static const String errStreet = '10153 King George Blvd';
+  static const String errCity = 'Surrey';
+  static const String errPostal = 'V3T1A';
+  static const String errPostalMessage = 'Use the format V3T 1A1';
 }
 
 // ---------------------------------------------------------------------------

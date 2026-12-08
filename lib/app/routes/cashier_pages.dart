@@ -6,6 +6,7 @@ import '../../modules/cashier/c2_sell/c2_sell_view.dart';
 import '../../modules/cashier/c3_add_to_cart/c3_add_to_cart_sheet.dart';
 import '../../modules/cashier/c4_custom_size/c4_custom_size_view.dart';
 import '../../modules/cashier/c5_cart/c5_cart_view.dart';
+import '../../modules/cashier/c6_customer_picker/c6_customer_picker_sheet.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -151,15 +152,29 @@ class CashierPages {
         transition: _variant,
       ),
 
+    // ---------------- C6 Customer picker (static sheet frames) ----------------
+    for (final (route, v) in [
+      (CashierRoutes.customerPicker, C6CustomerPickerVariant.find),
+      (CashierRoutes.customerPickerNew, C6CustomerPickerVariant.newCustomer),
+      (
+        CashierRoutes.customerPickerNoResults,
+        C6CustomerPickerVariant.noResults,
+      ),
+      (
+        CashierRoutes.customerPickerNewErrors,
+        C6CustomerPickerVariant.newErrors,
+      ),
+    ])
+      GetPage(
+        name: route,
+        page: () => C6CustomerPickerFrame(variant: v),
+        transition: _variant,
+      ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
       page: () => const CashierPlaceholderView(title: 'C16 Manager approval'),
-      transition: _push,
-    ),
-    GetPage(
-      name: CashierRoutes.customerPicker,
-      page: () => const CashierPlaceholderView(title: 'C6 Customer picker'),
       transition: _push,
     ),
     GetPage(

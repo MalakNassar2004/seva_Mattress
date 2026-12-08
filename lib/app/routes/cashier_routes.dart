@@ -49,7 +49,13 @@ abstract class CashierRoutes {
   static const String cartEmpty = '/cashier/cart/empty';
   static const String cartClearConfirm = '/cashier/cart/clear-confirm';
   static const String cartHeld = '/cashier/cart/held';
-  static const String customerPicker = '/cashier/customer-picker'; // C6
+  // C6 customer picker (sheet over C5) — static preview frames.
+  static const String customerPicker = '/cashier/cart/customer-picker';
+  static const String customerPickerNew = '/cashier/cart/customer-picker/new';
+  static const String customerPickerNoResults =
+      '/cashier/cart/customer-picker/no-results';
+  static const String customerPickerNewErrors =
+      '/cashier/cart/customer-picker/new-errors';
   static const String checkout = '/cashier/checkout'; // C7
   static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10

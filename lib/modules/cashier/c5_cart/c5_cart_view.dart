@@ -7,6 +7,7 @@ import '../../../app/theme/app_colors_extra.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/widgets/app_widgets.dart';
 import '../../../app/widgets/shared_widgets.dart';
+import '../c6_customer_picker/c6_customer_picker_sheet.dart';
 import '../cashier_mock.dart';
 import '../widgets/cashier_bottom_nav.dart';
 import '../widgets/cashier_widgets.dart';
@@ -74,13 +75,13 @@ class C5CartView extends StatelessWidget {
   }
 
   void onAddCustomerPressed() {
-    // TODO(controller): open the customer picker (C6, wired when built).
-    Get.toNamed(CashierRoutes.customerPicker);
+    // TODO(controller): nothing to load — opens the C6 picker sheet.
+    C6CustomerPickerSheet.open();
   }
 
   void onChangeCustomerPressed() {
-    // TODO(controller): open the customer picker (C6, wired when built).
-    Get.toNamed(CashierRoutes.customerPicker);
+    // TODO(controller): nothing to load — opens the C6 picker sheet.
+    C6CustomerPickerSheet.open();
   }
 
   void onQuantityMinus(MockCartLine line) {
