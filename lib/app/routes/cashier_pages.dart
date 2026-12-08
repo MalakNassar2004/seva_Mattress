@@ -7,6 +7,7 @@ import '../../modules/cashier/c3_add_to_cart/c3_add_to_cart_sheet.dart';
 import '../../modules/cashier/c4_custom_size/c4_custom_size_view.dart';
 import '../../modules/cashier/c5_cart/c5_cart_view.dart';
 import '../../modules/cashier/c6_customer_picker/c6_customer_picker_sheet.dart';
+import '../../modules/cashier/c7_checkout/c7_checkout_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -171,6 +172,25 @@ class CashierPages {
         transition: _variant,
       ),
 
+    // ---------------- C7 Checkout ----------------
+    GetPage(
+      name: CashierRoutes.checkout,
+      page: () => const C7CheckoutView(),
+      transition: _push,
+    ),
+    for (final (route, v) in [
+      (CashierRoutes.checkoutCash, C7CheckoutVariant.cash),
+      (CashierRoutes.checkoutDeposit, C7CheckoutVariant.deposit),
+      (CashierRoutes.checkoutSplit, C7CheckoutVariant.split),
+      (CashierRoutes.checkoutProcessing, C7CheckoutVariant.processing),
+      (CashierRoutes.checkoutBalance, C7CheckoutVariant.balance),
+    ])
+      GetPage(
+        name: route,
+        page: () => C7CheckoutView(variant: v),
+        transition: _variant,
+      ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
@@ -178,8 +198,13 @@ class CashierPages {
       transition: _push,
     ),
     GetPage(
-      name: CashierRoutes.checkout,
-      page: () => const CashierPlaceholderView(title: 'C7 Checkout'),
+      name: CashierRoutes.terminal,
+      page: () => const CashierPlaceholderView(title: 'C8 Card terminal'),
+      transition: _push,
+    ),
+    GetPage(
+      name: CashierRoutes.saleComplete,
+      page: () => const CashierPlaceholderView(title: 'C9 Sale complete'),
       transition: _push,
     ),
     GetPage(

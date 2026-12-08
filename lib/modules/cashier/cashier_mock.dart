@@ -507,6 +507,78 @@ class MockCustomerPicker {
 }
 
 // ---------------------------------------------------------------------------
+// C7 — Checkout & payment
+// ---------------------------------------------------------------------------
+enum MockPayMethod { cash, card, other }
+
+class MockCheckout {
+  MockCheckout._();
+
+  static const String title = 'Checkout';
+  static const String amountDueLabel = 'Amount due';
+  static const String amountDue = MockCart.total;
+  static const String summaryLabel =
+      'Order summary · ${MockCart.itemCount} items';
+
+  static const List<String> paymentTypes = ['Full payment', 'Deposit', 'Split'];
+
+  static const String cashLabel = 'Cash';
+  static const String cardLabel = 'Card';
+  static const String cardSub = MockCashier.cardReader;
+  static const String otherLabel = 'Other';
+  static const String otherSub = 'e-transfer, cheque, gift card';
+
+  static const String cardHint =
+      'Customer taps, inserts or swipes on the ${MockCashier.cardReader}.';
+
+  static const String chargeLabel = 'Charge ${MockCart.total}';
+  static const String processingLabel = 'Processing…';
+
+  // Cash
+  static const String tenderedLabel = 'Amount tendered';
+  static const String tendered = r'$2,300.00';
+  static const List<String> quickCash = ['Exact', r'$2,300', r'$2,400', r'$2,500'];
+  static const String quickCashSelected = r'$2,300';
+  static const String changeDueLabel = 'Change due';
+  static const String changeDue = r'$6.24';
+  static const String cashChargeLabel = 'Charge cash ${MockCart.total}';
+
+  // Deposit
+  static const List<String> depositChips = ['25%', '50%', 'Custom'];
+  static const String depositSelected = '50%';
+  static const String depositAmountLabel = 'Deposit amount';
+  static const String depositAmount = MockCart.depositPaid;
+  static const String balanceOwingLabel = 'Balance owing';
+  static const String balanceOwing = MockCart.balanceOwing;
+  static const String deliveryDateLabel = 'Promised delivery date';
+  static const String deliveryDate = 'Fri, Dec 18, 2026';
+  static const String depositChargeLabel =
+      'Charge deposit ${MockCart.depositPaid}';
+
+  // Split
+  static const String splitPaidMethod = 'Card · Visa •••• 4417';
+  static const String splitPaidAmount = r'$1,500.00';
+  static const String splitRemainingLabel = 'Remaining';
+  static const String splitRemaining = r'$793.76';
+  static const String splitChargeLabel = 'Charge remaining $splitRemaining';
+
+  // Balance mode (opened from C11 / C13 "Collect balance")
+  static const String balanceTitle = 'Collect balance';
+  static const String balanceContext =
+      'Invoice ${MockDocs.invoiceNumber} · Deposit paid ${MockCart.depositPaid}';
+  static const String balanceChargeLabel =
+      'Charge balance ${MockCart.balanceOwing}';
+
+  static const List<(String, String)> summaryLines = [
+    ('Seva Hybrid Luxury Queen × 1', r'$1,899.00'),
+    ('CoolSilk Organic Bamboo Pillow × 1', r'$149.00'),
+    ('Subtotal', MockCart.subtotal),
+    (MockCart.gstLabel, MockCart.gst),
+    (MockCart.pstLabel, MockCart.pst),
+  ];
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

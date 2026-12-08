@@ -1786,3 +1786,32 @@ class VipChip extends StatelessWidget {
     );
   }
 }
+
+/// PAYMENT FOOTER pattern: lock + "PCI-DSS Level 1 Encrypted · Store
+/// Terminal #04".
+class PaymentFooterNote extends StatelessWidget {
+  const PaymentFooterNote({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(Icons.lock_outline_rounded, size: 13.sp, color: AppColors.grey),
+        SizedBox(width: 5.w),
+        Flexible(
+          child: Text(
+            MockCopy.paymentFooter,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w500,
+              color: AppColors.grey,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

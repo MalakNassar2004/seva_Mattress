@@ -57,6 +57,15 @@ abstract class CashierRoutes {
   static const String customerPickerNewErrors =
       '/cashier/cart/customer-picker/new-errors';
   static const String checkout = '/cashier/checkout'; // C7
+  static const String checkoutCash = '/cashier/checkout/cash';
+  static const String checkoutDeposit = '/cashier/checkout/deposit';
+  static const String checkoutSplit = '/cashier/checkout/split';
+  static const String checkoutProcessing = '/cashier/checkout/processing';
+
+  /// Collect balance mode (from C11 / C13).
+  static const String checkoutBalance = '/cashier/checkout/balance';
+  static const String terminal = '/cashier/terminal'; // C8
+  static const String saleComplete = '/cashier/sale-complete'; // C9
   static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10
   static const String productLookup = '/cashier/product-lookup'; // C15
