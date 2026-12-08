@@ -17,17 +17,30 @@ abstract class CashierRoutes {
   static const String homeTerminalDisconnected =
       '/cashier/home/terminal-disconnected';
 
-  // ---------------- Other tabs ----------------
+  // ---------------- C2 Sell (tab) ----------------
   static const String sell = '/cashier/sell'; // C2
   static const String sellLoading = '/cashier/sell/loading';
   static const String sellNoResults = '/cashier/sell/no-results';
   static const String sellOffline = '/cashier/sell/offline';
+
+  // ---------------- C3 Add to cart (sheet over C2) ----------------
+  // In the flow it opens with C3AddToCartSheet.open(); these routes are
+  // static preview frames (C2 dimmed + sheet).
+  static const String addToCart = '/cashier/sell/add-to-cart';
+  static const String addToCartDiscountApproval =
+      '/cashier/sell/add-to-cart/discount-approval';
+  static const String addToCartSizeUnavailable =
+      '/cashier/sell/add-to-cart/size-unavailable';
+
+  // ---------------- Other tabs ----------------
   static const String orders = '/cashier/orders'; // C13
   static const String customers = '/cashier/customers'; // C14
   static const String more = '/cashier/more'; // C17
 
   // ---------------- Pushed screens ----------------
+  static const String customSize = '/cashier/custom-size'; // C4
   static const String cart = '/cashier/cart'; // C5
+  static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10
   static const String productLookup = '/cashier/product-lookup'; // C15
   static const String invoices = '/cashier/invoices'; // C11 list

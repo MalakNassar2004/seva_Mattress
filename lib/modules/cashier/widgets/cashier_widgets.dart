@@ -14,65 +14,106 @@ import '../cashier_mock.dart';
 // ---------------------------------------------------------------------------
 // Field (48 px, radius 14, 1 px border, left icon) — controller-less so the
 // controller can wire its own TextEditingController / onChanged later.
-// Pass [errorText] to show the static inline-validation look.
+// Static looks: [errorText] = red border + red text, [warningText] = amber
+// border + amber text, otherwise [helperText] in grey.
+// [initialValue] lets a static frame show a typed value.
+// [maxLines] > 1 = multiline (height grows, icon stays at the top).
 // ---------------------------------------------------------------------------
 class CashierField extends StatelessWidget {
   const CashierField({
     super.key,
     required this.prefixIcon,
     this.hint,
+    this.initialValue,
     this.obscureText = false,
     this.suffix,
+    this.suffixText,
     this.keyboardType,
     this.onChanged,
+    this.helperText,
+    this.warningText,
     this.errorText,
+    this.maxLines = 1,
   });
 
   final IconData prefixIcon;
   final String? hint;
+  final String? initialValue;
   final bool obscureText;
   final Widget? suffix;
+  final String? suffixText;
   final TextInputType? keyboardType;
   final ValueChanged<String>? onChanged;
+  final String? helperText;
+  final String? warningText;
   final String? errorText;
+  final int maxLines;
 
   @override
   Widget build(BuildContext context) {
     final hasError = errorText != null;
+    final hasWarning = !hasError && warningText != null;
+    final multiline = maxLines > 1;
+    final Color tone = hasError
+        ? AppColors.danger
+        : hasWarning
+        ? AppColors.warning
+        : AppColors.grey;
+    final String? below = errorText ?? warningText ?? helperText;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          height: 48.h,
-          padding: EdgeInsets.symmetric(horizontal: 14.w),
+          constraints: BoxConstraints(minHeight: 48.h),
+          height: multiline ? null : 48.h,
+          padding: EdgeInsets.symmetric(
+            horizontal: 14.w,
+            vertical: multiline ? 12.h : 0,
+          ),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: hasWarning ? const Color(0xFFFFFBF3) : AppColors.white,
             borderRadius: BorderRadius.circular(14.r),
             border: Border.all(
-              color: hasError ? AppColors.danger : AppColors.border,
+              color: hasError
+                  ? AppColors.danger
+                  : hasWarning
+                  ? AppColorsExtra.warningBorder
+                  : AppColors.border,
+              width: hasError || hasWarning ? 1.4 : 1,
             ),
           ),
           child: Row(
+            crossAxisAlignment: multiline
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.center,
             children: [
               Icon(
                 prefixIcon,
                 size: 20.sp,
-                color: hasError ? AppColors.danger : AppColors.grey,
+                color: hasError || hasWarning ? tone : AppColors.grey,
               ),
               SizedBox(width: 10.w),
               Expanded(
-                child: TextField(
+                child: TextFormField(
+                  initialValue: initialValue,
                   obscureText: obscureText,
-                  keyboardType: keyboardType,
+                  keyboardType: multiline
+                      ? TextInputType.multiline
+                      : keyboardType,
+                  minLines: multiline ? maxLines : 1,
+                  maxLines: maxLines,
                   onChanged: onChanged,
                   style: TextStyle(
                     fontSize: 14.sp,
+                    height: multiline ? 1.4 : null,
                     color: AppColors.textDark,
                     letterSpacing: obscureText ? 2 : 0,
                   ),
                   decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
+                    contentPadding: EdgeInsets.zero,
                     hintText: hint,
                     hintStyle: TextStyle(
                       fontSize: 14.sp,
@@ -82,19 +123,46 @@ class CashierField extends StatelessWidget {
                   ),
                 ),
               ),
+              if (suffixText != null)
+                Text(
+                  suffixText!,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                    color: hasError || hasWarning ? tone : AppColors.grey,
+                  ),
+                ),
               ?suffix,
             ],
           ),
         ),
-        if (hasError) ...[
+        if (below != null) ...[
           SizedBox(height: 6.h),
-          Text(
-            errorText!,
-            style: TextStyle(
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w600,
-              color: AppColors.danger,
-            ),
+          Row(
+            children: [
+              if (hasError || hasWarning) ...[
+                Icon(
+                  hasError
+                      ? Icons.error_outline_rounded
+                      : Icons.warning_amber_rounded,
+                  size: 14.sp,
+                  color: tone,
+                ),
+                SizedBox(width: 4.w),
+              ],
+              Expanded(
+                child: Text(
+                  below,
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    fontWeight: hasError || hasWarning
+                        ? FontWeight.w600
+                        : FontWeight.w500,
+                    color: tone,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ],
@@ -811,6 +879,397 @@ class SizeTag extends StatelessWidget {
           color: AppColors.textDark,
         ),
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Primary button (56 px, radius 16, #0A5FC4, soft glow, arrow circle).
+// [onPressed] null = disabled (grey, no glow). [loading] = spinner + label,
+// disabled (no double charge).
+// ---------------------------------------------------------------------------
+class CashierPrimaryButton extends StatelessWidget {
+  const CashierPrimaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.loading = false,
+    this.showArrow = true,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool loading;
+  final bool showArrow;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null && !loading;
+    final bg = enabled
+        ? AppColors.primaryBlue
+        : loading
+        ? AppColors.primaryBlue.withValues(alpha: 0.6)
+        : const Color(0xFFC9D3E1);
+    final radius = BorderRadius.circular(16.r);
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      child: Container(
+        height: 56.h,
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: enabled
+              ? [
+                  BoxShadow(
+                    color: AppColors.primaryBlue.withValues(alpha: 0.28),
+                    blurRadius: 16,
+                    offset: const Offset(0, 8),
+                  ),
+                ]
+              : null,
+        ),
+        child: Material(
+          color: bg,
+          borderRadius: radius,
+          child: InkWell(
+            onTap: enabled ? onPressed : null,
+            borderRadius: radius,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                children: [
+                  if (loading) ...[
+                    SizedBox(
+                      width: 20.w,
+                      height: 20.w,
+                      child: const CircularProgressIndicator(
+                        strokeWidth: 2.4,
+                        color: AppColors.white,
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                  ] else if (icon != null) ...[
+                    Icon(icon, size: 22.sp, color: AppColors.white),
+                    SizedBox(width: 10.w),
+                  ],
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  ),
+                  if (showArrow && !loading)
+                    Container(
+                      width: 32.w,
+                      height: 32.w,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.white.withValues(alpha: 0.2),
+                      ),
+                      child: Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 18.sp,
+                        color: AppColors.white,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bottom sheet frame: white, top radius 24, grab handle, optional sticky
+// footer. Use inside Get.bottomSheet(isScrollControlled: true) or inside a
+// static frame (see CashierSheetOverlay).
+// ---------------------------------------------------------------------------
+class CashierSheet extends StatelessWidget {
+  const CashierSheet({super.key, required this.child, this.footer});
+
+  final Widget child;
+  final Widget? footer;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return Padding(
+      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
+      child: Container(
+        constraints: BoxConstraints(maxHeight: media.size.height * 0.92),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x1F101828),
+              blurRadius: 30,
+              offset: Offset(0, -6),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40.w,
+              height: 5.h,
+              margin: EdgeInsets.only(top: 10.h, bottom: 10.h),
+              decoration: BoxDecoration(
+                color: AppColors.border,
+                borderRadius: BorderRadius.circular(4.r),
+              ),
+            ),
+            Flexible(
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+                child: child,
+              ),
+            ),
+            if (footer != null)
+              Container(
+                padding: EdgeInsets.fromLTRB(
+                  16.w,
+                  12.h,
+                  16.w,
+                  12.h + media.padding.bottom,
+                ),
+                decoration: const BoxDecoration(
+                  color: AppColors.white,
+                  border: Border(top: BorderSide(color: AppColors.border)),
+                ),
+                child: footer,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Static frame of a sheet: [background] screen, dimmed, with [sheet]
+/// docked at the bottom. Used for the preview routes of sheet states.
+class CashierSheetOverlay extends StatelessWidget {
+  const CashierSheetOverlay({
+    super.key,
+    required this.background,
+    required this.sheet,
+  });
+
+  final Widget background;
+  final Widget sheet;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Positioned.fill(child: background),
+        const Positioned.fill(
+          child: ModalBarrier(color: Colors.black45, dismissible: false),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Material(type: MaterialType.transparency, child: sheet),
+        ),
+      ],
+    );
+  }
+}
+
+/// Grey round close button (44 px touch target) for sheet headers.
+class CashierCloseButton extends StatelessWidget {
+  const CashierCloseButton({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'Close',
+      child: InkResponse(
+        onTap: onTap,
+        radius: 24.r,
+        child: SizedBox(
+          width: 44.w,
+          height: 44.w,
+          child: Center(
+            child: Container(
+              width: 34.w,
+              height: 34.w,
+              decoration: const BoxDecoration(
+                color: AppColorsExtra.chipGrey,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.close_rounded,
+                size: 18.sp,
+                color: AppColors.textDark,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Selectable size / option chip (≥44 px tall). [disabled] = greyed and
+/// struck through; when also [selected], drawn with a dashed-look danger
+/// outline to show the chosen option is unavailable.
+class OptionChip extends StatelessWidget {
+  const OptionChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.disabled = false,
+  });
+
+  final String label;
+  final bool selected;
+  final bool disabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color fg = disabled
+        ? AppColors.greyLight
+        : selected
+        ? AppColors.deepBlue
+        : AppColors.textDark;
+    final Color bg = disabled
+        ? AppColorsExtra.panelGrey
+        : selected
+        ? AppColors.lightBlue
+        : AppColors.white;
+    final Color border = disabled && selected
+        ? AppColorsExtra.dangerBorder
+        : disabled
+        ? AppColors.border
+        : selected
+        ? AppColors.primaryBlue
+        : AppColors.border;
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: !disabled,
+      label: disabled ? '$label, not available' : label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          height: 44.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(30.r),
+            border: Border.all(color: border, width: selected ? 1.6 : 1),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              color: fg,
+              decoration: disabled ? TextDecoration.lineThrough : null,
+              decorationColor: fg,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Quantity stepper (− 1 +) with 44 px buttons.
+class QtyStepper extends StatelessWidget {
+  const QtyStepper({
+    super.key,
+    required this.value,
+    required this.onMinus,
+    required this.onPlus,
+  });
+
+  final String value;
+  final VoidCallback onMinus;
+  final VoidCallback onPlus;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget btn(IconData icon, String label, VoidCallback onTap) => Semantics(
+      button: true,
+      label: label,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 24.r,
+        child: SizedBox(
+          width: 44.w,
+          height: 44.w,
+          child: Icon(icon, size: 20.sp, color: AppColors.deepBlue),
+        ),
+      ),
+    );
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColorsExtra.panelGrey,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          btn(Icons.remove_rounded, 'Decrease quantity', onMinus),
+          SizedBox(
+            width: 32.w,
+            child: Text(
+              value,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
+                color: AppColors.textDark,
+              ),
+            ),
+          ),
+          btn(Icons.add_rounded, 'Increase quantity', onPlus),
+        ],
+      ),
+    );
+  }
+}
+
+/// NEEDS APPROVAL pattern: warning chip "Requires manager approval".
+class NeedsApprovalChip extends StatelessWidget {
+  const NeedsApprovalChip({super.key, required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return StatusChip(
+      label: label,
+      fg: AppColors.warning,
+      bg: const Color(0xFFFEF3E2),
+      border: AppColorsExtra.warningBorder,
+      icon: Icons.admin_panel_settings_outlined,
     );
   }
 }

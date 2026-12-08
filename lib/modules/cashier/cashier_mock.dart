@@ -252,16 +252,18 @@ class MockSell {
   /// Static query shown in the "no results" frame.
   static const String noResultsQuery = 'xyz';
 
+  static const MockSellItem hybridQueen = MockSellItem(
+    product: MockProducts.hybridQueen,
+    model: 'Hybrid Luxury · 12 in',
+    category: MockCategory.mattress,
+    stock: MockStock.inStock,
+    stockLabel: 'In stock · 6 units',
+    sizes: ['Twin', 'Full', 'Queen', 'King', 'Cal King'],
+    allowsCustomSize: true,
+  );
+
   static const List<MockSellItem> items = [
-    MockSellItem(
-      product: MockProducts.hybridQueen,
-      model: 'Hybrid Luxury · 12 in',
-      category: MockCategory.mattress,
-      stock: MockStock.inStock,
-      stockLabel: 'In stock · 6 units',
-      sizes: ['Twin', 'Full', 'Queen', 'King', 'Cal King'],
-      allowsCustomSize: true,
-    ),
+    hybridQueen,
     MockSellItem(
       product: MockProducts.bambooPillow,
       model: 'Organic Bamboo · Standard',
@@ -280,6 +282,38 @@ class MockSell {
       allowsCustomSize: true,
     ),
   ];
+}
+
+// ---------------------------------------------------------------------------
+// C3 — Add to cart sheet (product: Seva Hybrid Luxury Queen)
+// ---------------------------------------------------------------------------
+class MockAddToCart {
+  MockAddToCart._();
+
+  static const MockSellItem item = MockSell.hybridQueen;
+
+  static const String selectedSize = 'Queen';
+
+  /// Size picked in the "size out of stock" frame.
+  static const String unavailableSize = 'King';
+  static const String unavailableHint = 'Not available in this size';
+
+  static const String quantity = '1';
+  static const String unitPrice = r'$1,899.00';
+
+  static const String warehouseLabel = 'Warehouse';
+  static const String warehouseQty = '4';
+  static const String showroomLabel = 'Showroom';
+  static const String showroomQty = '2';
+  static const String outQty = '0';
+
+  static const String discountHint = '0';
+  static const String discountHelper = 'Max 10% for your role';
+  static const String discountOver = '15';
+  static const String discountOverWarning =
+      '15% is above your 10% limit';
+
+  static const String noteHint = 'e.g. Deliver with frame, gift wrap';
 }
 
 // ---------------------------------------------------------------------------

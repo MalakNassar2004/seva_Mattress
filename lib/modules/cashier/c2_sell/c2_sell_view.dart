@@ -7,6 +7,7 @@ import '../../../app/theme/app_colors_extra.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/widgets/app_widgets.dart';
 import '../../../app/widgets/page_widgets.dart';
+import '../c3_add_to_cart/c3_add_to_cart_sheet.dart';
 import '../cashier_mock.dart';
 import '../widgets/cashier_bottom_nav.dart';
 import '../widgets/cashier_widgets.dart';
@@ -58,8 +59,9 @@ class C2SellView extends StatelessWidget {
   }
 
   void onProductPressed(MockSellItem item) {
-    // TODO(controller): load sizes / availability for this product, then
-    // open the C3 "Add to cart" sheet (wired when C3 is built).
+    // TODO(controller): load sizes / availability for this product before
+    // opening the C3 "Add to cart" sheet.
+    C3AddToCartSheet.open();
   }
 
   void onCartChipPressed() {
