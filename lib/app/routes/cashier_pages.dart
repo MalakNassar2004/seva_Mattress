@@ -4,6 +4,7 @@ import '../../modules/cashier/c0_auth/c0_pin_view.dart';
 import '../../modules/cashier/c1_home/c1_home_view.dart';
 import '../../modules/cashier/c2_sell/c2_sell_view.dart';
 import '../../modules/cashier/c3_add_to_cart/c3_add_to_cart_sheet.dart';
+import '../../modules/cashier/c4_custom_size/c4_custom_size_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -113,12 +114,26 @@ class CashierPages {
       transition: _variant,
     ),
 
-    // ---------------- Not built yet (temporary placeholders) ----------------
+    // ---------------- C4 Custom size ----------------
     GetPage(
       name: CashierRoutes.customSize,
-      page: () => const CashierPlaceholderView(title: 'C4 Custom size'),
+      page: () => const C4CustomSizeView(),
       transition: _push,
     ),
+    GetPage(
+      name: CashierRoutes.customSizeWidthError,
+      page: () =>
+          const C4CustomSizeView(variant: C4CustomSizeVariant.widthError),
+      transition: _variant,
+    ),
+    GetPage(
+      name: CashierRoutes.customSizeNotesRequired,
+      page: () =>
+          const C4CustomSizeView(variant: C4CustomSizeVariant.notesRequired),
+      transition: _variant,
+    ),
+
+    // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
       page: () => const CashierPlaceholderView(title: 'C16 Manager approval'),

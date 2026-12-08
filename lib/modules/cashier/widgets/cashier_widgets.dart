@@ -1273,3 +1273,188 @@ class NeedsApprovalChip extends StatelessWidget {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// Top bar for pushed screens: white back pill (chevron) + context chip
+// "Surrey Flagship · Cashier", optional trailing actions.
+// ---------------------------------------------------------------------------
+class CashierTopBar extends StatelessWidget {
+  const CashierTopBar({
+    super.key,
+    required this.onBack,
+    this.backLabel = 'Back',
+    this.trailing,
+  });
+
+  final VoidCallback onBack;
+  final String backLabel;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Semantics(
+          button: true,
+          label: 'Back',
+          child: Material(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(30.r),
+            child: InkWell(
+              onTap: onBack,
+              borderRadius: BorderRadius.circular(30.r),
+              child: Container(
+                height: 44.h,
+                padding: EdgeInsets.fromLTRB(8.w, 0, 14.w, 0),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30.r),
+                  border: Border.all(color: AppColors.border),
+                  boxShadow: AppShadows.small,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.chevron_left_rounded,
+                      size: 22.sp,
+                      color: AppColors.deepBlue,
+                    ),
+                    Text(
+                      backLabel,
+                      style: TextStyle(
+                        fontSize: 13.5.sp,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.deepBlue,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(width: 8.w),
+        Flexible(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+            decoration: BoxDecoration(
+              color: AppColors.white.withValues(alpha: 0.7),
+              borderRadius: BorderRadius.circular(30.r),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 6.w,
+                  height: 6.w,
+                  decoration: const BoxDecoration(
+                    color: AppColors.success,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                SizedBox(width: 6.w),
+                Flexible(
+                  child: Text(
+                    MockCashier.contextChip,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.grey,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (trailing != null) ...[
+          const Spacer(),
+          trailing!,
+        ],
+      ],
+    );
+  }
+}
+
+/// Secondary button: white, 1 px border, dark text (≥48 px).
+class CashierSecondaryButton extends StatelessWidget {
+  const CashierSecondaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.height = 48,
+    this.fg = AppColors.textDark,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final double height;
+  final Color fg;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(16.r);
+    return Material(
+      color: AppColors.white,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: radius,
+        child: Container(
+          height: height.h,
+          padding: EdgeInsets.symmetric(horizontal: 14.w),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 18.sp, color: fg),
+                SizedBox(width: 8.w),
+              ],
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                    color: fg,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Page title (24–28 ExtraBold).
+class CashierPageTitle extends StatelessWidget {
+  const CashierPageTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 26.sp,
+        fontWeight: FontWeight.w800,
+        color: AppColors.textDark,
+        letterSpacing: -0.4,
+      ),
+    );
+  }
+}

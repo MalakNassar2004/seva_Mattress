@@ -39,6 +39,9 @@ abstract class CashierRoutes {
 
   // ---------------- Pushed screens ----------------
   static const String customSize = '/cashier/custom-size'; // C4
+  static const String customSizeWidthError = '/cashier/custom-size/width-error';
+  static const String customSizeNotesRequired =
+      '/cashier/custom-size/notes-required';
   static const String cart = '/cashier/cart'; // C5
   static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10

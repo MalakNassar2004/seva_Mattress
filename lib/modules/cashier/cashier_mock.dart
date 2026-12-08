@@ -317,6 +317,56 @@ class MockAddToCart {
 }
 
 // ---------------------------------------------------------------------------
+// C4 — Custom-size order entry
+// ---------------------------------------------------------------------------
+enum MockCutFormat { square, chamfer, radius }
+
+class MockCustomSize {
+  MockCustomSize._();
+
+  static const String title = 'Custom size';
+  static const String baseProductChip = 'Seva Hybrid Luxury';
+
+  static const String width = '74';
+  static const String widthHelper = 'Allowed 30–80 in';
+  static const String widthInvalid = '85';
+  static const String widthError = 'Max width is 80 in';
+
+  static const String length = '96';
+  static const String lengthHelper = 'Allowed 70–96 in';
+
+  static const List<String> thicknesses = ['8', '10', '12'];
+  static const String selectedThickness = '12';
+
+  static const List<(MockCutFormat, String)> cutFormats = [
+    (MockCutFormat.square, 'Square'),
+    (MockCutFormat.chamfer, 'Chamfer / Corner Cut'),
+    (MockCutFormat.radius, 'Radius Rounded'),
+  ];
+  static const MockCutFormat selectedCut = MockCutFormat.radius;
+
+  static const List<String> cores = ['Hybrid', 'Latex', 'Foam'];
+  static const String selectedCore = 'Hybrid';
+  static const List<String> firmness = ['Soft', 'Medium', 'Firm'];
+  static const String selectedFirmness = 'Medium';
+
+  static const String notesHint =
+      'Frame details, corner measurements, handles, anything the factory '
+      'must know';
+  static const String notes =
+      'Fits custom walnut platform frame. Rounded corners 4 in radius. '
+      'Customer measured the frame twice.';
+  static const String notesError = 'Manufacturing notes are required';
+
+  static const String baseLabel = 'Base (Queen)';
+  static const String basePrice = r'$1,899.00';
+  static const String extraLabel = r'Extra area 16 sq ft × $18.50';
+  static const String extraPrice = r'$296.00';
+  static const String totalLabel = 'Custom total';
+  static const String totalPrice = r'$2,195.00';
+}
+
+// ---------------------------------------------------------------------------
 // Standard cart (Queen + Pillow) — static values, never calculated
 // ---------------------------------------------------------------------------
 class MockCart {
