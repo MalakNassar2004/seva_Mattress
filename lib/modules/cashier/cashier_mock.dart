@@ -655,6 +655,67 @@ class MockSaleComplete {
 }
 
 // ---------------------------------------------------------------------------
+// C10 — Held carts
+// ---------------------------------------------------------------------------
+class MockHeldCart {
+  const MockHeldCart({
+    required this.customer,
+    required this.itemsLabel,
+    required this.itemsPreview,
+    required this.total,
+    required this.heldAgo,
+    this.initials,
+    this.isVip = false,
+  });
+
+  /// null = "No customer".
+  final String? customer;
+  final String itemsLabel;
+  final String itemsPreview;
+  final String total;
+  final String heldAgo;
+
+  /// Avatar initials (null when there is no customer).
+  final String? initials;
+  final bool isVip;
+}
+
+class MockHeldCarts {
+  MockHeldCarts._();
+
+  static const String title = 'Held carts';
+  static const String subtitle =
+      'Held on ${MockCashier.terminalName} until resumed or deleted.';
+  static const String noCustomer = 'No customer';
+
+  static const List<MockHeldCart> carts = [
+    MockHeldCart(
+      customer: 'David Thompson',
+      initials: 'DT',
+      isVip: true,
+      itemsLabel: '2 items',
+      itemsPreview: 'Seva Hybrid Luxury Queen · CoolSilk Bamboo Pillow',
+      total: MockCart.total,
+      heldAgo: 'Held 25 min ago',
+    ),
+    MockHeldCart(
+      customer: null,
+      itemsLabel: '1 item',
+      itemsPreview: 'Cloud Rest Natural Latex King',
+      total: r'$2,798.88',
+      heldAgo: 'Held 1 h ago',
+    ),
+  ];
+
+  static const String deleteTitle = 'Delete held cart?';
+  static const String deleteMessage =
+      "David Thompson's cart (2 items · ${MockCart.total}) will be removed. "
+      'This cannot be undone.';
+  static const String emptyMessage =
+      'No held carts\nCarts you hold from the Cart screen appear here.';
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

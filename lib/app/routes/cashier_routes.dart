@@ -77,6 +77,9 @@ abstract class CashierRoutes {
       '/cashier/sale-complete/printer-offline';
   static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10
+  static const String heldCartsDeleteConfirm =
+      '/cashier/held-carts/delete-confirm';
+  static const String heldCartsEmpty = '/cashier/held-carts/empty';
   static const String productLookup = '/cashier/product-lookup'; // C15
   static const String invoices = '/cashier/invoices'; // C11 list
 

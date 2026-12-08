@@ -10,6 +10,7 @@ import '../../modules/cashier/c6_customer_picker/c6_customer_picker_sheet.dart';
 import '../../modules/cashier/c7_checkout/c7_checkout_view.dart';
 import '../../modules/cashier/c8_terminal/c8_terminal_view.dart';
 import '../../modules/cashier/c9_sale_complete/c9_sale_complete_view.dart';
+import '../../modules/cashier/c10_held_carts/c10_held_carts_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -230,6 +231,22 @@ class CashierPages {
         transition: _variant,
       ),
 
+    // ---------------- C10 Held carts ----------------
+    GetPage(
+      name: CashierRoutes.heldCarts,
+      page: () => const C10HeldCartsView(),
+      transition: _push,
+    ),
+    for (final (route, v) in [
+      (CashierRoutes.heldCartsDeleteConfirm, C10HeldCartsVariant.deleteConfirm),
+      (CashierRoutes.heldCartsEmpty, C10HeldCartsVariant.empty),
+    ])
+      GetPage(
+        name: route,
+        page: () => C10HeldCartsView(variant: v),
+        transition: _variant,
+      ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
@@ -257,11 +274,6 @@ class CashierPages {
       page: () =>
           const CashierPlaceholderView(title: 'C17 More', tab: CashierTab.more),
       transition: _tab,
-    ),
-    GetPage(
-      name: CashierRoutes.heldCarts,
-      page: () => const CashierPlaceholderView(title: 'C10 Held carts'),
-      transition: _push,
     ),
     GetPage(
       name: CashierRoutes.productLookup,
