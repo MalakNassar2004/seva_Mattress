@@ -388,6 +388,91 @@ class MockCart {
 }
 
 // ---------------------------------------------------------------------------
+// C5 — Cart
+// ---------------------------------------------------------------------------
+class MockCartLine {
+  const MockCartLine({
+    required this.name,
+    required this.category,
+    required this.size,
+    required this.quantity,
+    required this.price,
+    this.discountTag,
+    this.customSpec,
+  });
+
+  final String name;
+  final MockCategory category;
+  final String size;
+  final String quantity;
+  final String price;
+
+  /// e.g. "−5%" — shown as a tag when a line discount exists.
+  final String? discountTag;
+
+  /// Spec line for custom items, e.g. "74 × 96 × 12 in · Radius Rounded…".
+  final String? customSpec;
+}
+
+class MockCartScreen {
+  MockCartScreen._();
+
+  static const String title = 'Cart';
+  static const MockCustomer customer = MockCustomers.david;
+
+  static const MockCartLine queenLine = MockCartLine(
+    name: 'Seva Hybrid Luxury Queen',
+    category: MockCategory.mattress,
+    size: 'Queen',
+    quantity: '1',
+    price: r'$1,899.00',
+  );
+  static const MockCartLine pillowLine = MockCartLine(
+    name: 'CoolSilk Organic Bamboo Pillow',
+    category: MockCategory.pillow,
+    size: 'Standard',
+    quantity: '1',
+    price: r'$149.00',
+  );
+  static const MockCartLine customLine = MockCartLine(
+    name: 'Seva Hybrid Luxury · Custom',
+    category: MockCategory.mattress,
+    size: 'Custom',
+    quantity: '1',
+    price: r'$2,195.00',
+    customSpec: '74 × 96 × 12 in · Radius Rounded · Hybrid · Medium',
+  );
+
+  static const List<MockCartLine> lines = [queenLine, pillowLine];
+  static const List<MockCartLine> linesWithCustom = [customLine, pillowLine];
+
+  static const String discountHint = '0';
+  static const String discountHelper = 'Max 10% for your role';
+  static const String discountOver = '15';
+  static const String discountOverWarning = '15% is above your 10% limit';
+  static const String notesHint = 'Add a note for this sale';
+
+  static const String checkoutLabel = 'Checkout · ${MockCart.total}';
+
+  // Static totals for the custom-item frame (Custom + Pillow).
+  static const String customSubtotal = r'$2,344.00';
+  static const String customDiscount = r'$0.00';
+  static const String customGst = r'$117.20';
+  static const String customPst = r'$164.08';
+  static const String customTotal = r'$2,625.28';
+  static const String customCheckoutLabel = 'Checkout · $customTotal';
+
+  static const String emptyMessage =
+      'Your cart is empty.\nSearch for a product to begin.';
+
+  static const String clearTitle = 'Clear cart?';
+  static const String clearMessage =
+      'All 2 items and the selected customer will be removed from this sale.';
+
+  static const String heldToast = 'Cart held · find it in Held carts';
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

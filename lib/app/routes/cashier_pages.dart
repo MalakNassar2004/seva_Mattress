@@ -5,6 +5,7 @@ import '../../modules/cashier/c1_home/c1_home_view.dart';
 import '../../modules/cashier/c2_sell/c2_sell_view.dart';
 import '../../modules/cashier/c3_add_to_cart/c3_add_to_cart_sheet.dart';
 import '../../modules/cashier/c4_custom_size/c4_custom_size_view.dart';
+import '../../modules/cashier/c5_cart/c5_cart_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -66,8 +67,7 @@ class CashierPages {
     ),
     GetPage(
       name: CashierRoutes.homeTerminalDisconnected,
-      page: () =>
-          const C1HomeView(variant: C1HomeVariant.terminalDisconnected),
+      page: () => const C1HomeView(variant: C1HomeVariant.terminalDisconnected),
       transition: _variant,
     ),
 
@@ -101,16 +101,14 @@ class CashierPages {
     ),
     GetPage(
       name: CashierRoutes.addToCartDiscountApproval,
-      page: () => const C3AddToCartFrame(
-        variant: C3AddToCartVariant.discountApproval,
-      ),
+      page: () =>
+          const C3AddToCartFrame(variant: C3AddToCartVariant.discountApproval),
       transition: _variant,
     ),
     GetPage(
       name: CashierRoutes.addToCartSizeUnavailable,
-      page: () => const C3AddToCartFrame(
-        variant: C3AddToCartVariant.sizeUnavailable,
-      ),
+      page: () =>
+          const C3AddToCartFrame(variant: C3AddToCartVariant.sizeUnavailable),
       transition: _variant,
     ),
 
@@ -133,6 +131,26 @@ class CashierPages {
       transition: _variant,
     ),
 
+    // ---------------- C5 Cart ----------------
+    GetPage(
+      name: CashierRoutes.cart,
+      page: () => const C5CartView(),
+      transition: _push,
+    ),
+    for (final (route, v) in [
+      (CashierRoutes.cartNoCustomer, C5CartVariant.noCustomer),
+      (CashierRoutes.cartCustomItem, C5CartVariant.customItem),
+      (CashierRoutes.cartDiscountApproval, C5CartVariant.discountApproval),
+      (CashierRoutes.cartEmpty, C5CartVariant.empty),
+      (CashierRoutes.cartClearConfirm, C5CartVariant.clearConfirm),
+      (CashierRoutes.cartHeld, C5CartVariant.held),
+    ])
+      GetPage(
+        name: route,
+        page: () => C5CartView(variant: v),
+        transition: _variant,
+      ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
@@ -140,8 +158,13 @@ class CashierPages {
       transition: _push,
     ),
     GetPage(
-      name: CashierRoutes.cart,
-      page: () => const CashierPlaceholderView(title: 'C5 Cart'),
+      name: CashierRoutes.customerPicker,
+      page: () => const CashierPlaceholderView(title: 'C6 Customer picker'),
+      transition: _push,
+    ),
+    GetPage(
+      name: CashierRoutes.checkout,
+      page: () => const CashierPlaceholderView(title: 'C7 Checkout'),
       transition: _push,
     ),
     GetPage(
@@ -162,10 +185,8 @@ class CashierPages {
     ),
     GetPage(
       name: CashierRoutes.more,
-      page: () => const CashierPlaceholderView(
-        title: 'C17 More',
-        tab: CashierTab.more,
-      ),
+      page: () =>
+          const CashierPlaceholderView(title: 'C17 More', tab: CashierTab.more),
       transition: _tab,
     ),
     GetPage(

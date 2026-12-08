@@ -43,6 +43,14 @@ abstract class CashierRoutes {
   static const String customSizeNotesRequired =
       '/cashier/custom-size/notes-required';
   static const String cart = '/cashier/cart'; // C5
+  static const String cartNoCustomer = '/cashier/cart/no-customer';
+  static const String cartCustomItem = '/cashier/cart/custom-item';
+  static const String cartDiscountApproval = '/cashier/cart/discount-approval';
+  static const String cartEmpty = '/cashier/cart/empty';
+  static const String cartClearConfirm = '/cashier/cart/clear-confirm';
+  static const String cartHeld = '/cashier/cart/held';
+  static const String customerPicker = '/cashier/customer-picker'; // C6
+  static const String checkout = '/cashier/checkout'; // C7
   static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10
   static const String productLookup = '/cashier/product-lookup'; // C15

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_colors_extra.dart';
 import '../../../app/theme/app_theme.dart';
@@ -418,12 +419,16 @@ class StatusChip extends StatelessWidget {
             Icon(icon, size: 13.sp, color: fg),
             SizedBox(width: 5.w),
           ],
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11.5.sp,
-              fontWeight: FontWeight.w700,
-              color: fg,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11.5.sp,
+                fontWeight: FontWeight.w700,
+                color: fg,
+              ),
             ),
           ),
         ],
@@ -1370,10 +1375,7 @@ class CashierTopBar extends StatelessWidget {
             ),
           ),
         ),
-        if (trailing != null) ...[
-          const Spacer(),
-          trailing!,
-        ],
+        if (trailing != null) ...[const Spacer(), trailing!],
       ],
     );
   }
@@ -1455,6 +1457,303 @@ class CashierPageTitle extends StatelessWidget {
         color: AppColors.textDark,
         letterSpacing: -0.4,
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Destructive confirmation sheet (Clear cart?, Delete held cart?, Sign out?).
+// ---------------------------------------------------------------------------
+class CashierConfirmSheet extends StatelessWidget {
+  const CashierConfirmSheet({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.message,
+    required this.confirmLabel,
+    required this.onConfirm,
+    this.cancelLabel = 'Cancel',
+    this.onCancel,
+  });
+
+  final IconData icon;
+  final String title;
+  final String message;
+  final String confirmLabel;
+  final VoidCallback onConfirm;
+  final String cancelLabel;
+  final VoidCallback? onCancel;
+
+  /// Opens the sheet over the current screen (navigation only).
+  static Future<void> open(CashierConfirmSheet sheet) {
+    return Get.bottomSheet<void>(
+      sheet,
+      isScrollControlled: true,
+      barrierColor: Colors.black45,
+      backgroundColor: Colors.transparent,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(16.r);
+    return CashierSheet(
+      child: Column(
+        children: [
+          SizedBox(height: 6.h),
+          Container(
+            width: 56.w,
+            height: 56.w,
+            decoration: const BoxDecoration(
+              color: Color(0xFFFDECEC),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 26.sp, color: AppColors.danger),
+          ),
+          SizedBox(height: 14.h),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 20.sp,
+              fontWeight: FontWeight.w800,
+              color: AppColors.textDark,
+            ),
+          ),
+          SizedBox(height: 6.h),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13.5.sp,
+              height: 1.4,
+              color: AppColors.grey,
+            ),
+          ),
+          SizedBox(height: 20.h),
+          SizedBox(
+            width: double.infinity,
+            height: 56.h,
+            child: Material(
+              color: AppColors.danger,
+              borderRadius: radius,
+              child: InkWell(
+                onTap: onConfirm,
+                borderRadius: radius,
+                child: Center(
+                  child: Text(
+                    confirmLabel,
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 8.h),
+          CashierSecondaryButton(
+            label: cancelLabel,
+            height: 52,
+            onPressed: onCancel ?? Get.back,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Toast (bottom, rounded). [success] = green accent, otherwise dark.
+// CashierToast is the static look; showCashierToast shows it for real
+// (auto-dismiss handled by GetX).
+// ---------------------------------------------------------------------------
+class CashierToast extends StatelessWidget {
+  const CashierToast({super.key, required this.message, this.success = true});
+
+  final String message;
+  final bool success;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+      decoration: BoxDecoration(
+        color: success ? AppColors.success : AppColorsExtra.toastDark,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33101828),
+            blurRadius: 20,
+            offset: Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 24.w,
+            height: 24.w,
+            decoration: BoxDecoration(
+              color: AppColors.white.withValues(alpha: 0.22),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              success ? Icons.check_rounded : Icons.info_outline_rounded,
+              size: 15.sp,
+              color: AppColors.white,
+            ),
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+void showCashierToast(String message, {bool success = true}) {
+  Get.showSnackbar(
+    GetSnackBar(
+      messageText: CashierToast(message: message, success: success),
+      backgroundColor: Colors.transparent,
+      padding: EdgeInsets.zero,
+      margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+      snackPosition: SnackPosition.BOTTOM,
+      duration: const Duration(seconds: 3),
+      animationDuration: const Duration(milliseconds: 250),
+    ),
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Dashed rounded outline (e.g. "+ Add customer" row).
+// ---------------------------------------------------------------------------
+class DashedBox extends StatelessWidget {
+  const DashedBox({
+    super.key,
+    required this.child,
+    this.color = AppColors.primaryBlue,
+    this.radius = 18,
+  });
+
+  final Widget child;
+  final Color color;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: _DashedRRectPainter(color: color, radius: radius.r),
+      child: child,
+    );
+  }
+}
+
+class _DashedRRectPainter extends CustomPainter {
+  _DashedRRectPainter({required this.color, required this.radius});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color.withValues(alpha: 0.6)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
+      );
+    for (final metric in path.computeMetrics()) {
+      var d = 0.0;
+      while (d < metric.length) {
+        canvas.drawPath(metric.extractPath(d, d + 6), paint);
+        d += 11;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedRRectPainter old) =>
+      old.color != color || old.radius != radius;
+}
+
+/// Statement-style totals row: label left, number right-aligned.
+class TotalsRow extends StatelessWidget {
+  const TotalsRow({
+    super.key,
+    required this.label,
+    required this.value,
+    this.emphasis = false,
+    this.valueColor,
+  });
+
+  final String label;
+  final String value;
+  final bool emphasis;
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: emphasis ? 2.h : 5.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: emphasis ? 16.sp : 13.5.sp,
+                fontWeight: emphasis ? FontWeight.w800 : FontWeight.w500,
+                color: emphasis ? AppColors.textDark : AppColors.grey,
+              ),
+            ),
+          ),
+          Text(
+            value,
+            textAlign: TextAlign.right,
+            style: TextStyle(
+              fontSize: emphasis ? 28.sp : 14.sp,
+              fontWeight: emphasis ? FontWeight.w800 : FontWeight.w600,
+              color:
+                  valueColor ??
+                  (emphasis ? AppColors.deepBlue : AppColors.textDark),
+              letterSpacing: emphasis ? -0.6 : 0,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// VIP chip (#B45309 on #FEF3C7).
+class VipChip extends StatelessWidget {
+  const VipChip({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const StatusChip(
+      label: 'VIP',
+      fg: AppColorsExtra.amber,
+      bg: AppColorsExtra.amberBg,
+      icon: Icons.workspace_premium_outlined,
     );
   }
 }
