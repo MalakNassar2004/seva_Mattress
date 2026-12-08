@@ -9,6 +9,7 @@ import '../../modules/cashier/c5_cart/c5_cart_view.dart';
 import '../../modules/cashier/c6_customer_picker/c6_customer_picker_sheet.dart';
 import '../../modules/cashier/c7_checkout/c7_checkout_view.dart';
 import '../../modules/cashier/c8_terminal/c8_terminal_view.dart';
+import '../../modules/cashier/c9_sale_complete/c9_sale_complete_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -209,15 +210,30 @@ class CashierPages {
         transition: _variant,
       ),
 
+    // ---------------- C9 Sale complete ----------------
+    GetPage(
+      name: CashierRoutes.saleComplete,
+      page: () => const C9SaleCompleteView(),
+      transition: Transition.fadeIn,
+    ),
+    for (final (route, v) in [
+      (CashierRoutes.saleCompleteDeposit, C9SaleCompleteVariant.deposit),
+      (CashierRoutes.saleCompleteEmailSent, C9SaleCompleteVariant.emailSent),
+      (
+        CashierRoutes.saleCompletePrinterOffline,
+        C9SaleCompleteVariant.printerOffline,
+      ),
+    ])
+      GetPage(
+        name: route,
+        page: () => C9SaleCompleteView(variant: v),
+        transition: _variant,
+      ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
       page: () => const CashierPlaceholderView(title: 'C16 Manager approval'),
-      transition: _push,
-    ),
-    GetPage(
-      name: CashierRoutes.saleComplete,
-      page: () => const CashierPlaceholderView(title: 'C9 Sale complete'),
       transition: _push,
     ),
     GetPage(

@@ -145,11 +145,13 @@ class MockCustomer {
 class MockCustomers {
   MockCustomers._();
 
+  static const String davidEmail = 'david.t@email.com';
+
   static const MockCustomer david = MockCustomer(
     name: 'David Thompson',
     initials: 'DT',
     maskedPhone: '•••• 4821',
-    email: 'david.t@email.com',
+    email: davidEmail,
     isVip: true,
   );
 
@@ -537,7 +539,12 @@ class MockCheckout {
   // Cash
   static const String tenderedLabel = 'Amount tendered';
   static const String tendered = r'$2,300.00';
-  static const List<String> quickCash = ['Exact', r'$2,300', r'$2,400', r'$2,500'];
+  static const List<String> quickCash = [
+    'Exact',
+    r'$2,300',
+    r'$2,400',
+    r'$2,500',
+  ];
   static const String quickCashSelected = r'$2,300';
   static const String changeDueLabel = 'Change due';
   static const String changeDue = r'$6.24';
@@ -606,6 +613,45 @@ class MockTerminal {
   static const String lostSub =
       'The ${MockCashier.cardReader} stopped responding during the payment. '
       'The card may or may not have been charged.';
+}
+
+// ---------------------------------------------------------------------------
+// C9 — Sale complete & receipt
+// ---------------------------------------------------------------------------
+class MockSaleComplete {
+  MockSaleComplete._();
+
+  static const String title = 'Sale completed';
+  static const String invoice = 'Invoice ${MockDocs.invoiceNumber}';
+
+  static const String methodLabel = 'Method';
+  static const String method = 'Card · Visa •••• 4417';
+  static const String refLabel = 'Ref';
+  static const String ref = MockTerminal.reference;
+  static const String paidLabel = 'Amount paid';
+  static const String paidFull = MockCart.total;
+  static const String paidDeposit = MockCart.depositPaid;
+  static const String balanceLabel = 'Balance owing';
+  static const String balance = MockCart.balanceOwing;
+
+  // Receipt (paper)
+  static const String storeLine = 'Seva Mattress · ${MockCashier.store}';
+  static const String storeAddress = '10233 152 St, Surrey, BC V3R 4G6';
+  static const String receiptMeta =
+      '${MockDocs.invoiceNumber} · Dec 8, 2026 · 10:42 AM';
+  static const String receiptCashier =
+      'Cashier: ${MockCashier.fullName} · ${MockCashier.terminalName}';
+  static const List<(String, String)> receiptItems = [
+    ('Seva Hybrid Luxury Queen × 1', r'$1,899.00'),
+    ('CoolSilk Organic Bamboo Pillow × 1', r'$149.00'),
+  ];
+  static const String thanks = 'Thank you for shopping at Seva';
+
+  static const String emailToast =
+      'Receipt sent to ${MockCustomers.davidEmail}';
+  static const String printerOfflineTitle = 'Printer offline';
+  static const String printerOfflineBody =
+      'The receipt printer is not responding. Check paper and power.';
 }
 
 // ---------------------------------------------------------------------------

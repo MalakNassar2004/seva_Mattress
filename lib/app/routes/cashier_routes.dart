@@ -70,6 +70,11 @@ abstract class CashierRoutes {
   static const String terminalConnectionLost =
       '/cashier/terminal/connection-lost';
   static const String saleComplete = '/cashier/sale-complete'; // C9
+  static const String saleCompleteDeposit = '/cashier/sale-complete/deposit';
+  static const String saleCompleteEmailSent =
+      '/cashier/sale-complete/email-sent';
+  static const String saleCompletePrinterOffline =
+      '/cashier/sale-complete/printer-offline';
   static const String managerApproval = '/cashier/manager-approval'; // C16
   static const String heldCarts = '/cashier/held-carts'; // C10
   static const String productLookup = '/cashier/product-lookup'; // C15
