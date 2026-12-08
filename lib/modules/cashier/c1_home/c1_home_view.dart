@@ -736,15 +736,25 @@ class _InvoiceRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    invoice.number,
-                    style: TextStyle(
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textDark,
-                    ),
+                  // Status chip shares the number line so the customer ·
+                  // time line below gets the full width (no truncation).
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          invoice.number,
+                          style: TextStyle(
+                            fontSize: 13.5.sp,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      InvoiceStatusChip(status: invoice.status),
+                    ],
                   ),
-                  SizedBox(height: 2.h),
+                  SizedBox(height: 4.h),
                   Text(
                     '${invoice.customer} · ${invoice.time}',
                     maxLines: 1,
@@ -754,8 +764,6 @@ class _InvoiceRow extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(width: 8.w),
-            InvoiceStatusChip(status: invoice.status),
           ],
         ),
       ),
