@@ -16,6 +16,8 @@ import '../../modules/cashier/c11_invoices/c11_invoices_view.dart';
 import '../../modules/cashier/c12_refund_request/c12_refund_request_view.dart';
 import '../../modules/cashier/c13_orders/c13_order_detail_view.dart';
 import '../../modules/cashier/c13_orders/c13_orders_view.dart';
+import '../../modules/cashier/c14_customers/c14_customer_detail_view.dart';
+import '../../modules/cashier/c14_customers/c14_customers_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -303,19 +305,23 @@ class CashierPages {
       transition: _push,
     ),
 
+    // ---------------- C14 Customers ----------------
+    GetPage(
+      name: CashierRoutes.customers,
+      page: () => const C14CustomersView(),
+      transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.customerDetail,
+      page: () => const C14CustomerDetailView(),
+      transition: _push,
+    ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
       page: () => const CashierPlaceholderView(title: 'C16 Manager approval'),
       transition: _push,
-    ),
-    GetPage(
-      name: CashierRoutes.customers,
-      page: () => const CashierPlaceholderView(
-        title: 'C14 Customers',
-        tab: CashierTab.customers,
-      ),
-      transition: _tab,
     ),
     GetPage(
       name: CashierRoutes.more,

@@ -1098,6 +1098,74 @@ class MockQuoteDetail {
 }
 
 // ---------------------------------------------------------------------------
+// C14 — Customers (cashier view — no lifetime spend, no credit info)
+// ---------------------------------------------------------------------------
+class MockAddress {
+  const MockAddress({
+    required this.label,
+    required this.line,
+    this.note,
+    this.isDefault = false,
+  });
+
+  final String label;
+  final String line;
+  final String? note;
+  final bool isDefault;
+}
+
+class MockOrderHistoryRow {
+  const MockOrderHistoryRow(this.number, this.date, this.status);
+
+  final String number;
+  final String date;
+  final MockOrderStatus status;
+}
+
+class MockCustomersScreen {
+  MockCustomersScreen._();
+
+  static const String title = 'Customers';
+  static const String searchHint = 'Name, phone or email';
+  static const List<MockCustomer> customers = MockCustomers.all;
+}
+
+class MockCustomerDetail {
+  MockCustomerDetail._();
+
+  static const MockCustomer customer = MockCustomers.david;
+  static const String since = 'Customer since Mar 2024';
+
+  static const List<MockAddress> addresses = [
+    MockAddress(
+      label: 'Home',
+      line: MockOrderDetail.deliveryAddress,
+      note: MockOrderDetail.deliveryAccess,
+      isDefault: true,
+    ),
+    MockAddress(
+      label: 'Office',
+      line: 'Suite 300, 13450 102 Ave, Surrey, BC V3T 5X3',
+      note: 'Loading dock at rear · weekdays only',
+    ),
+  ];
+
+  static const List<MockOrderHistoryRow> orders = [
+    MockOrderHistoryRow(
+      MockDocs.orderNumber,
+      'Dec 8, 2026',
+      MockOrderStatus.inProduction,
+    ),
+    MockOrderHistoryRow(
+      '#ORD-10850',
+      'Nov 18, 2026',
+      MockOrderStatus.delivered,
+    ),
+    MockOrderHistoryRow('#ORD-10512', 'Jun 2, 2025', MockOrderStatus.delivered),
+  ];
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

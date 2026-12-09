@@ -92,6 +92,8 @@ abstract class CashierRoutes {
 
   /// arguments: quote number (String), e.g. '#QT-2036'.
   static const String quoteDetail = '/cashier/quote-detail'; // C13
+  /// arguments: customer id / name (String).
+  static const String customerDetail = '/cashier/customer-detail'; // C14
   static const String refundRequest = '/cashier/refund-request'; // C12
   static const String refundPending = '/cashier/refund-request/pending';
   static const String refundApproved = '/cashier/refund-request/approved';
