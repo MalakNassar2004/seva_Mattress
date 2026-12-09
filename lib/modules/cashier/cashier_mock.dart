@@ -1247,6 +1247,42 @@ class MockApproval {
 }
 
 // ---------------------------------------------------------------------------
+// C17 — More / Profile
+// ---------------------------------------------------------------------------
+class MockMore {
+  MockMore._();
+
+  static const String title = 'More';
+  static const String terminalIdLabel = 'Terminal ID';
+
+  static const String terminalStatus = 'Terminal status';
+  static const String terminalStatusSub =
+      '${MockCashier.cardReader} · ${MockCashier.terminalName}';
+  static const String terminalChip = 'Connected';
+
+  static const String printer = 'Printer';
+  static const String printerSub = 'Receipt printer · Front counter';
+  static const String printerChip = 'Connected';
+
+  static const String changeUser = 'Change user';
+  static const String changeUserSub = 'Hand this terminal to another cashier';
+  static const String lockScreen = 'Lock screen';
+  static const String lockScreenSub = 'Ask for your PIN to continue';
+  static const String help = 'Help';
+  static const String helpSub = 'Guides and store support';
+  static const String signOut = 'Sign out';
+
+  static const String permissionsNote =
+      'Your permissions are managed by the owner.';
+
+  static const String signOutTitle = 'Sign out?';
+  static const String signOutMessage =
+      'Held carts stay saved on this terminal. You will need your email '
+      'and password to sign in again.';
+  static const String signOutConfirm = 'Sign out';
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

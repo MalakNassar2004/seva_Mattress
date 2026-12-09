@@ -37,6 +37,7 @@ abstract class CashierRoutes {
   static const String ordersQuotes = '/cashier/orders/quotes';
   static const String customers = '/cashier/customers'; // C14
   static const String more = '/cashier/more'; // C17
+  static const String moreSignOutConfirm = '/cashier/more/sign-out-confirm';
 
   // ---------------- Pushed screens ----------------
   static const String customSize = '/cashier/custom-size'; // C4

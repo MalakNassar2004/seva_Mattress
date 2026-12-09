@@ -20,8 +20,7 @@ import '../../modules/cashier/c14_customers/c14_customer_detail_view.dart';
 import '../../modules/cashier/c14_customers/c14_customers_view.dart';
 import '../../modules/cashier/c15_product_lookup/c15_product_lookup_view.dart';
 import '../../modules/cashier/c16_manager_approval/c16_manager_approval_sheet.dart';
-import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
-import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
+import '../../modules/cashier/c17_more/c17_more_view.dart';
 import 'cashier_routes.dart';
 
 /// GetPages for the CASHIER role. UI only — no bindings / controllers yet.
@@ -349,12 +348,16 @@ class CashierPages {
         transition: _variant,
       ),
 
-    // ---------------- Not built yet (temporary placeholders) ----------------
+    // ---------------- C17 More / Profile ----------------
     GetPage(
       name: CashierRoutes.more,
-      page: () =>
-          const CashierPlaceholderView(title: 'C17 More', tab: CashierTab.more),
+      page: () => const C17MoreView(),
       transition: _tab,
+    ),
+    GetPage(
+      name: CashierRoutes.moreSignOutConfirm,
+      page: () => const C17MoreView(variant: C17MoreVariant.signOutConfirm),
+      transition: _variant,
     ),
   ];
 }
