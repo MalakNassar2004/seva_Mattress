@@ -1739,40 +1739,45 @@ class TotalsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: emphasis ? 2.h : 5.h),
-      // Both sides are Flexible: short values stay right-aligned, and a long
-      // label or value wraps instead of overflowing.
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          Flexible(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: emphasis ? 16.sp : 13.5.sp,
-                fontWeight: emphasis ? FontWeight.w800 : FontWeight.w500,
-                color: emphasis ? AppColors.textDark : AppColors.grey,
+      // The label takes the remaining space; the value keeps its natural
+      // width (short amounts never squeeze the label) but is capped at 55%
+      // of the row, so a long value wraps instead of overflowing.
+      child: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: emphasis ? 16.sp : 13.5.sp,
+                  fontWeight: emphasis ? FontWeight.w800 : FontWeight.w500,
+                  color: emphasis ? AppColors.textDark : AppColors.grey,
+                ),
               ),
             ),
-          ),
-          SizedBox(width: 12.w),
-          Flexible(
-            child: Text(
-              value,
-              textAlign: TextAlign.right,
-              style: TextStyle(
-                fontSize: emphasis ? 28.sp : 14.sp,
-                fontWeight: emphasis ? FontWeight.w800 : FontWeight.w600,
-                color:
-                    valueColor ??
-                    (emphasis ? AppColors.deepBlue : AppColors.textDark),
-                letterSpacing: emphasis ? -0.6 : 0,
-                fontFeatures: const [FontFeature.tabularFigures()],
+            SizedBox(width: 12.w),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: constraints.maxWidth * 0.55,
+              ),
+              child: Text(
+                value,
+                textAlign: TextAlign.right,
+                style: TextStyle(
+                  fontSize: emphasis ? 28.sp : 14.sp,
+                  fontWeight: emphasis ? FontWeight.w800 : FontWeight.w600,
+                  color:
+                      valueColor ??
+                      (emphasis ? AppColors.deepBlue : AppColors.textDark),
+                  letterSpacing: emphasis ? -0.6 : 0,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
