@@ -1948,3 +1948,44 @@ class _StepRow extends StatelessWidget {
     );
   }
 }
+
+/// Order status chip: Ordered (grey), In production (warning), Ready /
+/// Out for delivery (blue), Delivered (success).
+class OrderStatusChip extends StatelessWidget {
+  const OrderStatusChip({super.key, required this.status});
+
+  final MockOrderStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (status) {
+      MockOrderStatus.ordered => const StatusChip(
+        label: 'Ordered',
+        fg: AppColors.grey,
+        bg: AppColorsExtra.panelGrey,
+        border: AppColors.border,
+      ),
+      MockOrderStatus.inProduction => const StatusChip(
+        label: 'In production',
+        fg: AppColors.warning,
+        bg: Color(0xFFFEF3E2),
+        border: AppColorsExtra.warningBorder,
+      ),
+      MockOrderStatus.ready => const StatusChip(
+        label: 'Ready',
+        fg: AppColors.deepBlue,
+        bg: AppColors.lightBlue,
+      ),
+      MockOrderStatus.outForDelivery => const StatusChip(
+        label: 'Out for delivery',
+        fg: AppColors.deepBlue,
+        bg: AppColors.lightBlue,
+      ),
+      MockOrderStatus.delivered => const StatusChip(
+        label: 'Delivered',
+        fg: AppColors.success,
+        bg: Color(0xFFE7F6EC),
+      ),
+    };
+  }
+}

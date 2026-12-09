@@ -34,6 +34,7 @@ abstract class CashierRoutes {
 
   // ---------------- Other tabs ----------------
   static const String orders = '/cashier/orders'; // C13
+  static const String ordersQuotes = '/cashier/orders/quotes';
   static const String customers = '/cashier/customers'; // C14
   static const String more = '/cashier/more'; // C17
 
@@ -85,6 +86,12 @@ abstract class CashierRoutes {
 
   /// arguments: invoice number (String), e.g. '#SM-10485'.
   static const String invoiceDetail = '/cashier/invoice-detail'; // C11 detail
+
+  /// arguments: order number (String), e.g. '#ORD-10892'.
+  static const String orderDetail = '/cashier/order-detail'; // C13
+
+  /// arguments: quote number (String), e.g. '#QT-2036'.
+  static const String quoteDetail = '/cashier/quote-detail'; // C13
   static const String refundRequest = '/cashier/refund-request'; // C12
   static const String refundPending = '/cashier/refund-request/pending';
   static const String refundApproved = '/cashier/refund-request/approved';

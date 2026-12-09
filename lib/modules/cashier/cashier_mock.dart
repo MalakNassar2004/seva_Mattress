@@ -930,6 +930,174 @@ class MockRefund {
 }
 
 // ---------------------------------------------------------------------------
+// C13 — Orders & Quotes (cashier view — no financial reports, no cost)
+// ---------------------------------------------------------------------------
+enum MockOrderStatus { ordered, inProduction, ready, outForDelivery, delivered }
+
+class MockOrderRow {
+  const MockOrderRow({
+    required this.number,
+    required this.customer,
+    required this.promised,
+    required this.status,
+    required this.paidLabel,
+    required this.paidProgress,
+    required this.balanceLabel,
+    this.isVip = false,
+  });
+
+  final String number;
+  final String customer;
+  final String promised;
+  final MockOrderStatus status;
+  final String paidLabel;
+
+  /// 0.0–1.0, static (never calculated).
+  final double paidProgress;
+  final String balanceLabel;
+  final bool isVip;
+}
+
+class MockQuoteRow {
+  const MockQuoteRow({
+    required this.number,
+    required this.customer,
+    required this.item,
+    required this.total,
+    required this.validUntil,
+    this.expiringSoon = false,
+  });
+
+  final String number;
+  final String customer;
+  final String item;
+  final String total;
+  final String validUntil;
+  final bool expiringSoon;
+}
+
+class MockOrders {
+  MockOrders._();
+
+  static const String title = 'Orders';
+  static const List<String> tabs = ['Orders', 'Quotes'];
+
+  static const List<MockOrderRow> orders = [
+    MockOrderRow(
+      number: MockDocs.orderNumber,
+      customer: 'David Thompson',
+      isVip: true,
+      promised: 'Promised Fri, Dec 18',
+      status: MockOrderStatus.inProduction,
+      paidLabel: '50% paid',
+      paidProgress: 0.5,
+      balanceLabel: 'Balance owing ${MockCart.balanceOwing}',
+    ),
+    MockOrderRow(
+      number: '#ORD-10887',
+      customer: 'Elena Rostova',
+      promised: 'Promised Tue, Dec 22',
+      status: MockOrderStatus.ordered,
+      paidLabel: '25% paid',
+      paidProgress: 0.25,
+      balanceLabel: r'Balance owing $1,968.96',
+    ),
+    MockOrderRow(
+      number: '#ORD-10850',
+      customer: 'David Thompson',
+      isVip: true,
+      promised: 'Delivered Mon, Nov 30',
+      status: MockOrderStatus.delivered,
+      paidLabel: '100% paid',
+      paidProgress: 1,
+      balanceLabel: 'Paid in full',
+    ),
+  ];
+
+  static const List<MockQuoteRow> quotes = [
+    MockQuoteRow(
+      number: '#QT-2036',
+      customer: 'David Thompson',
+      item: 'Seva Hybrid Luxury · Custom 74 × 96 in',
+      total: r'$2,625.28',
+      validUntil: 'Valid until Dec 15',
+      expiringSoon: true,
+    ),
+    MockQuoteRow(
+      number: '#QT-2041',
+      customer: 'Elena Rostova',
+      item: 'Cloud Rest Natural Latex King',
+      total: r'$2,798.88',
+      validUntil: 'Valid until Dec 22',
+    ),
+  ];
+}
+
+class MockOrderDetail {
+  MockOrderDetail._();
+
+  static const String number = MockDocs.orderNumber;
+  static const String customer = 'David Thompson';
+  static const String meta =
+      'Invoice ${MockDocs.invoiceNumber} · Ordered Dec 8, 2026';
+  static const MockOrderStatus status = MockOrderStatus.inProduction;
+
+  static const List<(MockOrderStatus, String)> tracker = [
+    (MockOrderStatus.ordered, 'Ordered'),
+    (MockOrderStatus.inProduction, 'In production'),
+    (MockOrderStatus.ready, 'Ready'),
+    (MockOrderStatus.outForDelivery, 'Out for delivery'),
+    (MockOrderStatus.delivered, 'Delivered'),
+  ];
+
+  static const List<(String, String)> items = [
+    ('Seva Hybrid Luxury Queen × 1', r'$1,899.00'),
+    ('CoolSilk Organic Bamboo Pillow × 1', r'$149.00'),
+  ];
+
+  static const String depositMethod = 'Deposit · Card · Visa •••• 4417';
+  static const String depositMeta = 'Dec 8 · Ref ${MockTerminal.reference}';
+  static const String depositAmount = MockCart.depositPaid;
+  static const String paidLabel = '50% paid';
+  static const double paidProgress = 0.5;
+  static const String balanceOwing = MockCart.balanceOwing;
+
+  static const String deliveryAddress = '14520 72 Ave, Surrey, BC V3S 2E7';
+  static const String deliveryWindow = 'Fri, Dec 18 · 9 AM – 12 PM';
+  static const String deliveryAccess =
+      'Gate code 1290# · elevator to 6th floor';
+
+  static const String collectLabel =
+      'Collect balance · ${MockCart.balanceOwing}';
+}
+
+class MockQuoteDetail {
+  MockQuoteDetail._();
+
+  static const String number = '#QT-2036';
+  static const String customer = 'David Thompson';
+  static const String meta = 'Created Dec 1, 2026 · ${MockCashier.fullName}';
+  static const String validChip = 'Valid until Dec 15';
+
+  static const String itemName = 'Seva Hybrid Luxury · Custom';
+  static const String itemSpec =
+      '74 × 96 × 12 in · Radius Rounded · Hybrid · Medium';
+  static const String itemPrice = r'$2,195.00';
+  static const List<(String, String)> otherItems = [
+    ('CoolSilk Organic Bamboo Pillow × 1', r'$149.00'),
+  ];
+
+  static const String subtotal = MockCartScreen.customSubtotal;
+  static const String gst = MockCartScreen.customGst;
+  static const String pst = MockCartScreen.customPst;
+  static const String total = MockCartScreen.customTotal;
+
+  static const String noPayments =
+      'No payments yet — a deposit is taken '
+      'when the quote becomes an order.';
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {
