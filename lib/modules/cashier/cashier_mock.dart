@@ -1218,6 +1218,35 @@ class MockLookup {
 }
 
 // ---------------------------------------------------------------------------
+// C16 — Manager approval sheet
+// ---------------------------------------------------------------------------
+class MockApproval {
+  MockApproval._();
+
+  static const String title = 'Manager approval';
+  static const String context = 'Order discount 15% · limit 10%';
+  static const String manager = MockRefund.manager;
+  static const String managerRole = MockRefund.managerRole;
+
+  static const String sendTitle = 'Send request';
+  static const String sendSub = 'Send a notification to $manager';
+  static const String pinTitle = 'Manager PIN';
+  static const String pinSub = 'Manager enters a PIN on this terminal';
+
+  static const String waiting = 'Waiting for $manager ($managerRole)…';
+  static const String waitingSub = 'Sent just now · you can keep this open';
+
+  static const String pinPrompt = 'Manager, enter your 4-digit PIN';
+  static const int pinFilled = 1;
+
+  static const String approved = 'Approved by $manager';
+  static const String approvedSub = '15% order discount applied to this sale.';
+
+  static const String rejectedChip = 'Rejected by $manager';
+  static const String rejectedReason = 'Discount above campaign limit';
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

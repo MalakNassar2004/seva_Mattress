@@ -8,6 +8,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/widgets/app_widgets.dart';
 import '../../../app/widgets/shared_widgets.dart';
 import '../c6_customer_picker/c6_customer_picker_sheet.dart';
+import '../c16_manager_approval/c16_manager_approval_sheet.dart';
 import '../cashier_mock.dart';
 import '../widgets/cashier_bottom_nav.dart';
 import '../widgets/cashier_widgets.dart';
@@ -107,7 +108,7 @@ class C5CartView extends StatelessWidget {
 
   void onRequestApprovalPressed() {
     // TODO(controller): build the approval request (order discount 15%).
-    Get.toNamed(CashierRoutes.managerApproval);
+    C16ManagerApprovalSheet.open();
   }
 
   void onCheckoutPressed() {

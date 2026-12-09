@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_colors_extra.dart';
 import '../../../app/widgets/app_widgets.dart';
 import '../c2_sell/c2_sell_view.dart';
+import '../c16_manager_approval/c16_manager_approval_sheet.dart';
 import '../cashier_mock.dart';
 import '../widgets/cashier_widgets.dart';
 
@@ -86,7 +87,7 @@ class C3AddToCartSheet extends StatelessWidget {
   void onRequestApprovalPressed() {
     // TODO(controller): build the approval request (line discount 15%).
     Get.back();
-    Get.toNamed(CashierRoutes.managerApproval);
+    C16ManagerApprovalSheet.open();
   }
 
   void onCustomSizePressed() {

@@ -76,7 +76,15 @@ abstract class CashierRoutes {
       '/cashier/sale-complete/email-sent';
   static const String saleCompletePrinterOffline =
       '/cashier/sale-complete/printer-offline';
+  // C16 manager approval (sheet) — static preview frames over C5.
   static const String managerApproval = '/cashier/manager-approval'; // C16
+  static const String managerApprovalWaiting =
+      '/cashier/manager-approval/waiting';
+  static const String managerApprovalPin = '/cashier/manager-approval/pin';
+  static const String managerApprovalApproved =
+      '/cashier/manager-approval/approved';
+  static const String managerApprovalRejected =
+      '/cashier/manager-approval/rejected';
   static const String heldCarts = '/cashier/held-carts'; // C10
   static const String heldCartsDeleteConfirm =
       '/cashier/held-carts/delete-confirm';
