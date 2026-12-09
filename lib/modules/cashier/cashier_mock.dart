@@ -808,6 +808,128 @@ class MockInvoiceDetail {
 }
 
 // ---------------------------------------------------------------------------
+// C12 — Refund / exchange / cancel request (restricted)
+// ---------------------------------------------------------------------------
+class MockRefundLine {
+  const MockRefundLine({
+    required this.name,
+    required this.detail,
+    required this.price,
+    required this.selected,
+    required this.quantity,
+  });
+
+  final String name;
+  final String detail;
+  final String price;
+  final bool selected;
+  final String quantity;
+}
+
+class MockRefund {
+  MockRefund._();
+
+  static const String manager = 'James Carter';
+  static const String managerRole = 'Manager';
+
+  static const String title = 'Refund or exchange';
+  static const String context =
+      '${MockDocs.invoiceNumber} · David Thompson · Dec 8, 2026';
+
+  static const List<MockRefundLine> lines = [
+    MockRefundLine(
+      name: 'Seva Hybrid Luxury Queen',
+      detail: 'Queen · bought 1',
+      price: r'$1,899.00',
+      selected: false,
+      quantity: '1',
+    ),
+    MockRefundLine(
+      name: 'CoolSilk Organic Bamboo Pillow',
+      detail: 'Standard · bought 1',
+      price: r'$149.00',
+      selected: true,
+      quantity: '1',
+    ),
+  ];
+
+  static const List<String> reasons = [
+    'Defective',
+    'Wrong size',
+    'Changed mind',
+    'Other',
+  ];
+  static const String selectedReason = 'Defective';
+
+  static const List<String> types = ['Refund', 'Exchange'];
+  static const int selectedType = 0;
+
+  static const String noteHint = 'What happened? Add details for the manager';
+  static const String note =
+      'Seam split after two nights. Customer has the pillow with them.';
+
+  static const String caption = "You can't complete refunds yourself.";
+  static const String sendLabel = 'Send to manager for approval';
+
+  // Request summary (static — never calculated)
+  static const String summaryItem = 'CoolSilk Organic Bamboo Pillow × 1';
+  static const String summaryReason = 'Refund · Defective';
+  static const String refundAmount = r'$166.88';
+  static const String refundAmountNote = r'$149.00 + GST $7.45 + PST $10.43';
+
+  // Pending
+  static const String pendingChip = 'Pending approval';
+  static const String sentTo = 'Sent to $manager ($managerRole)';
+  static const String sentAt = 'Sent today at 10:58 AM';
+
+  // Approved
+  static const String approvedChip = 'Approved by $manager';
+  static const String providerWaiting = 'Waiting for payment provider';
+  static const String notCompleteNote =
+      'Refund is not complete until the payment provider confirms it.';
+
+  // Rejected
+  static const String rejectedChip = 'Rejected by $manager';
+  static const String rejectedReason =
+      'Pillow was used for more than 30 days — outside the return policy. '
+      'Offer the customer an exchange at a discount instead.';
+  static const String rejectedAt = 'Today at 11:06 AM';
+
+  static const List<MockTimelineStep> pendingSteps = [
+    MockTimelineStep('Request sent', 'Today · 10:58 AM', MockStepState.done),
+    MockTimelineStep(
+      'Manager review',
+      'Waiting for $manager',
+      MockStepState.current,
+    ),
+    MockTimelineStep(
+      'Refund on ${MockCashier.cardReader}',
+      'After approval',
+      MockStepState.upcoming,
+    ),
+  ];
+
+  static const List<MockTimelineStep> approvedSteps = [
+    MockTimelineStep('Request sent', 'Today · 10:58 AM', MockStepState.done),
+    MockTimelineStep(
+      'Approved by $manager',
+      'Today · 11:02 AM',
+      MockStepState.done,
+    ),
+    MockTimelineStep(
+      'Process refund on ${MockCashier.cardReader}',
+      providerWaiting,
+      MockStepState.current,
+    ),
+    MockTimelineStep(
+      'Refund confirmed',
+      'Visa •••• 4417 · $refundAmount',
+      MockStepState.upcoming,
+    ),
+  ];
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {
