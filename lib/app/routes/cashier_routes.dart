@@ -82,6 +82,9 @@ abstract class CashierRoutes {
       '/cashier/held-carts/delete-confirm';
   static const String heldCartsEmpty = '/cashier/held-carts/empty';
   static const String productLookup = '/cashier/product-lookup'; // C15
+  static const String productLookupLoading = '/cashier/product-lookup/loading';
+  static const String productLookupNoResults =
+      '/cashier/product-lookup/no-results';
   static const String invoices = '/cashier/invoices'; // C11 list
 
   /// arguments: invoice number (String), e.g. '#SM-10485'.

@@ -18,6 +18,7 @@ import '../../modules/cashier/c13_orders/c13_order_detail_view.dart';
 import '../../modules/cashier/c13_orders/c13_orders_view.dart';
 import '../../modules/cashier/c14_customers/c14_customer_detail_view.dart';
 import '../../modules/cashier/c14_customers/c14_customers_view.dart';
+import '../../modules/cashier/c15_product_lookup/c15_product_lookup_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -317,6 +318,22 @@ class CashierPages {
       transition: _push,
     ),
 
+    // ---------------- C15 Product lookup ----------------
+    GetPage(
+      name: CashierRoutes.productLookup,
+      page: () => const C15ProductLookupView(),
+      transition: _push,
+    ),
+    for (final (route, v) in [
+      (CashierRoutes.productLookupLoading, C15LookupVariant.loading),
+      (CashierRoutes.productLookupNoResults, C15LookupVariant.noResults),
+    ])
+      GetPage(
+        name: route,
+        page: () => C15ProductLookupView(variant: v),
+        transition: _variant,
+      ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
@@ -328,11 +345,6 @@ class CashierPages {
       page: () =>
           const CashierPlaceholderView(title: 'C17 More', tab: CashierTab.more),
       transition: _tab,
-    ),
-    GetPage(
-      name: CashierRoutes.productLookup,
-      page: () => const CashierPlaceholderView(title: 'C15 Product lookup'),
-      transition: _push,
     ),
   ];
 }

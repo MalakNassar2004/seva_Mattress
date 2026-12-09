@@ -263,26 +263,26 @@ class MockSell {
     allowsCustomSize: true,
   );
 
-  static const List<MockSellItem> items = [
-    hybridQueen,
-    MockSellItem(
-      product: MockProducts.bambooPillow,
-      model: 'Organic Bamboo · Standard',
-      category: MockCategory.pillow,
-      stock: MockStock.low,
-      stockLabel: 'Low · 2 left',
-      sizes: ['Standard', 'Queen', 'King'],
-    ),
-    MockSellItem(
-      product: MockProducts.latexKing,
-      model: 'Natural Latex · 11 in',
-      category: MockCategory.mattress,
-      stock: MockStock.out,
-      stockLabel: 'Out of stock',
-      sizes: ['Queen', 'King', 'Cal King'],
-      allowsCustomSize: true,
-    ),
-  ];
+  static const MockSellItem pillow = MockSellItem(
+    product: MockProducts.bambooPillow,
+    model: 'Organic Bamboo · Standard',
+    category: MockCategory.pillow,
+    stock: MockStock.low,
+    stockLabel: 'Low · 2 left',
+    sizes: ['Standard', 'Queen', 'King'],
+  );
+
+  static const MockSellItem latexKing = MockSellItem(
+    product: MockProducts.latexKing,
+    model: 'Natural Latex · 11 in',
+    category: MockCategory.mattress,
+    stock: MockStock.out,
+    stockLabel: 'Out of stock',
+    sizes: ['Queen', 'King', 'Cal King'],
+    allowsCustomSize: true,
+  );
+
+  static const List<MockSellItem> items = [hybridQueen, pillow, latexKing];
 }
 
 // ---------------------------------------------------------------------------
@@ -1162,6 +1162,58 @@ class MockCustomerDetail {
       MockOrderStatus.delivered,
     ),
     MockOrderHistoryRow('#ORD-10512', 'Jun 2, 2025', MockOrderStatus.delivered),
+  ];
+}
+
+// ---------------------------------------------------------------------------
+// C15 — Product lookup (read-only: retail price + stock by location only)
+// ---------------------------------------------------------------------------
+class MockLookupItem {
+  const MockLookupItem({
+    required this.item,
+    required this.warehouse,
+    required this.showroom,
+    required this.readyToSell,
+  });
+
+  final MockSellItem item;
+  final String warehouse;
+  final String showroom;
+  final bool readyToSell;
+}
+
+class MockLookup {
+  MockLookup._();
+
+  static const String title = 'Product lookup';
+  static const String subtitle = 'Read-only · retail prices and stock';
+  static const String searchHint = MockSell.searchHint;
+  static const List<String> categories = MockSell.categories;
+  static const int selectedCategory = 0;
+  static const String noResultsQuery = 'xyz';
+
+  static const String readyLabel = 'Ready to sell';
+  static const String notReadyLabel = 'Not available to sell';
+
+  static const List<MockLookupItem> items = [
+    MockLookupItem(
+      item: MockSell.hybridQueen,
+      warehouse: MockAddToCart.warehouseQty,
+      showroom: MockAddToCart.showroomQty,
+      readyToSell: true,
+    ),
+    MockLookupItem(
+      item: MockSell.pillow,
+      warehouse: '0',
+      showroom: '2',
+      readyToSell: true,
+    ),
+    MockLookupItem(
+      item: MockSell.latexKing,
+      warehouse: '0',
+      showroom: '0',
+      readyToSell: false,
+    ),
   ];
 }
 
