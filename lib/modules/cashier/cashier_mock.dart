@@ -716,6 +716,98 @@ class MockHeldCarts {
 }
 
 // ---------------------------------------------------------------------------
+// C11 — My invoices + Invoice detail
+// ---------------------------------------------------------------------------
+enum MockStepState { done, current, upcoming }
+
+class MockTimelineStep {
+  const MockTimelineStep(this.title, this.subtitle, this.state);
+
+  final String title;
+  final String subtitle;
+  final MockStepState state;
+}
+
+class MockInvoices {
+  MockInvoices._();
+
+  static const String title = 'Invoices';
+  static const String searchHint = 'Invoice # or customer';
+  static const List<String> filters = [
+    'Today',
+    'Paid',
+    'Deposit',
+    'Refund requested',
+  ];
+  static const int selectedFilter = 0;
+
+  // RESTRICTED summary card — no day totals for the cashier.
+  static const String summaryTitle =
+      'Today · ${MockHome.invoicesToday} invoices';
+  static const String summaryLabel = 'Total sales';
+
+  static const List<MockInvoiceRow> rows = [
+    ...MockHome.recentInvoices,
+    MockInvoiceRow(
+      number: '#SM-10481',
+      customer: 'Elena Rostova',
+      time: '9:02 AM',
+      status: MockInvoiceStatus.refundRequested,
+    ),
+    MockInvoiceRow(
+      number: '#SM-10480',
+      customer: 'Walk-in customer',
+      time: '8:47 AM',
+      status: MockInvoiceStatus.paid,
+    ),
+  ];
+}
+
+class MockInvoiceDetail {
+  MockInvoiceDetail._();
+
+  static const String number = MockDocs.invoiceNumber;
+  static const MockInvoiceStatus status = MockInvoiceStatus.deposit;
+  static const String customer = 'David Thompson';
+  static const String meta = 'Dec 8, 2026 · 10:42 AM · ${MockCashier.fullName}';
+
+  static const List<(String, String)> items = [
+    ('Seva Hybrid Luxury Queen × 1', r'$1,899.00'),
+    ('CoolSilk Organic Bamboo Pillow × 1', r'$149.00'),
+  ];
+
+  static const String paymentMethod = 'Card · Visa •••• 4417';
+  static const String paymentRef = 'Ref ${MockTerminal.reference} · 10:42 AM';
+  static const String paymentAmount = MockCart.depositPaid;
+  static const String paymentType = 'Deposit 50%';
+  static const String balanceOwing = MockCart.balanceOwing;
+
+  static const List<MockTimelineStep> timeline = [
+    MockTimelineStep('Created', 'Dec 8 · 10:40 AM', MockStepState.done),
+    MockTimelineStep(
+      'Deposit paid',
+      'Dec 8 · 10:42 AM · ${MockCart.depositPaid}',
+      MockStepState.done,
+    ),
+    MockTimelineStep(
+      'Balance due',
+      '${MockCart.balanceOwing} before delivery',
+      MockStepState.current,
+    ),
+    MockTimelineStep(
+      'Delivered',
+      'Promised Fri, Dec 18, 2026',
+      MockStepState.upcoming,
+    ),
+  ];
+
+  static const String collectLabel =
+      'Collect balance · ${MockCart.balanceOwing}';
+  static const String refundLabel = 'Request refund or exchange';
+  static const String refundChip = 'Manager approval';
+}
+
+// ---------------------------------------------------------------------------
 // Documents
 // ---------------------------------------------------------------------------
 class MockDocs {

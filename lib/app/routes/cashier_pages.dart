@@ -11,6 +11,8 @@ import '../../modules/cashier/c7_checkout/c7_checkout_view.dart';
 import '../../modules/cashier/c8_terminal/c8_terminal_view.dart';
 import '../../modules/cashier/c9_sale_complete/c9_sale_complete_view.dart';
 import '../../modules/cashier/c10_held_carts/c10_held_carts_view.dart';
+import '../../modules/cashier/c11_invoices/c11_invoice_detail_view.dart';
+import '../../modules/cashier/c11_invoices/c11_invoices_view.dart';
 import '../../modules/cashier/widgets/cashier_bottom_nav.dart';
 import '../../modules/cashier/widgets/cashier_placeholder_view.dart';
 import 'cashier_routes.dart';
@@ -247,6 +249,18 @@ class CashierPages {
         transition: _variant,
       ),
 
+    // ---------------- C11 Invoices ----------------
+    GetPage(
+      name: CashierRoutes.invoices,
+      page: () => const C11InvoicesView(),
+      transition: _push,
+    ),
+    GetPage(
+      name: CashierRoutes.invoiceDetail,
+      page: () => const C11InvoiceDetailView(),
+      transition: _push,
+    ),
+
     // ---------------- Not built yet (temporary placeholders) ----------------
     GetPage(
       name: CashierRoutes.managerApproval,
@@ -281,13 +295,8 @@ class CashierPages {
       transition: _push,
     ),
     GetPage(
-      name: CashierRoutes.invoices,
-      page: () => const CashierPlaceholderView(title: 'C11 Invoices'),
-      transition: _push,
-    ),
-    GetPage(
-      name: CashierRoutes.invoiceDetail,
-      page: () => const CashierPlaceholderView(title: 'C11 Invoice detail'),
+      name: CashierRoutes.refundRequest,
+      page: () => const CashierPlaceholderView(title: 'C12 Refund request'),
       transition: _push,
     ),
   ];

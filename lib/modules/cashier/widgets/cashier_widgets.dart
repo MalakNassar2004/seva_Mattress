@@ -1815,3 +1815,125 @@ class PaymentFooterNote extends StatelessWidget {
     );
   }
 }
+
+/// Vertical timeline / status tracker. done = green check, current = blue
+/// ring, upcoming = grey hollow dot.
+class StepTimeline extends StatelessWidget {
+  const StepTimeline({super.key, required this.steps});
+
+  final List<MockTimelineStep> steps;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (var i = 0; i < steps.length; i++)
+          _StepRow(step: steps[i], isLast: i == steps.length - 1),
+      ],
+    );
+  }
+}
+
+class _StepRow extends StatelessWidget {
+  const _StepRow({required this.step, required this.isLast});
+
+  final MockTimelineStep step;
+  final bool isLast;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = step.state == MockStepState.done;
+    final current = step.state == MockStepState.current;
+    final Color color = done
+        ? AppColors.success
+        : current
+        ? AppColors.primaryBlue
+        : AppColors.greyLight;
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 24.w,
+            child: Column(
+              children: [
+                Container(
+                  width: 22.w,
+                  height: 22.w,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: done
+                        ? AppColors.success
+                        : current
+                        ? AppColors.lightBlue
+                        : AppColors.white,
+                    border: Border.all(color: color, width: current ? 2 : 1.4),
+                  ),
+                  child: done
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 14.sp,
+                          color: AppColors.white,
+                        )
+                      : current
+                      ? Center(
+                          child: Container(
+                            width: 8.w,
+                            height: 8.w,
+                            decoration: const BoxDecoration(
+                              color: AppColors.primaryBlue,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        )
+                      : null,
+                ),
+                if (!isLast)
+                  Expanded(
+                    child: Container(
+                      width: 2,
+                      margin: EdgeInsets.symmetric(vertical: 2.h),
+                      color: done
+                          ? AppColors.success.withValues(alpha: 0.4)
+                          : AppColors.border,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(bottom: isLast ? 0 : 14.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    step.title,
+                    style: TextStyle(
+                      fontSize: 13.5.sp,
+                      fontWeight: done || current
+                          ? FontWeight.w700
+                          : FontWeight.w600,
+                      color: done || current
+                          ? AppColors.textDark
+                          : AppColors.grey,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    step.subtitle,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: current ? AppColors.primaryBlue : AppColors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

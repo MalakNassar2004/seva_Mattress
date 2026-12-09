@@ -85,4 +85,5 @@ abstract class CashierRoutes {
 
   /// arguments: invoice number (String), e.g. '#SM-10485'.
   static const String invoiceDetail = '/cashier/invoice-detail'; // C11 detail
+  static const String refundRequest = '/cashier/refund-request'; // C12
 }
