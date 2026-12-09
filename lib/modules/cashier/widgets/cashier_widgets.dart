@@ -1739,11 +1739,14 @@ class TotalsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: emphasis ? 2.h : 5.h),
+      // Both sides are Flexible: short values stay right-aligned, and a long
+      // label or value wraps instead of overflowing.
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Expanded(
+          Flexible(
             child: Text(
               label,
               style: TextStyle(
@@ -1753,17 +1756,20 @@ class TotalsRow extends StatelessWidget {
               ),
             ),
           ),
-          Text(
-            value,
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              fontSize: emphasis ? 28.sp : 14.sp,
-              fontWeight: emphasis ? FontWeight.w800 : FontWeight.w600,
-              color:
-                  valueColor ??
-                  (emphasis ? AppColors.deepBlue : AppColors.textDark),
-              letterSpacing: emphasis ? -0.6 : 0,
-              fontFeatures: const [FontFeature.tabularFigures()],
+          SizedBox(width: 12.w),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontSize: emphasis ? 28.sp : 14.sp,
+                fontWeight: emphasis ? FontWeight.w800 : FontWeight.w600,
+                color:
+                    valueColor ??
+                    (emphasis ? AppColors.deepBlue : AppColors.textDark),
+                letterSpacing: emphasis ? -0.6 : 0,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
             ),
           ),
         ],
