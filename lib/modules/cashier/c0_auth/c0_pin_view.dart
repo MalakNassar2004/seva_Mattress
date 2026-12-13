@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../app/routes/app_routes.dart';
 import '../../../app/routes/cashier_routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_colors_extra.dart';
@@ -58,7 +59,7 @@ class C0PinView extends StatelessWidget {
 
   void onChangeUserPressed() {
     // TODO(controller): clear the remembered cashier.
-    Get.offAllNamed(CashierRoutes.login);
+    Get.offAllNamed(AppRoutes.login);
   }
 
   // ------------------------------------------------------------------

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../app/routes/app_routes.dart';
+import '../../app/routes/cashier_routes.dart';
 
 /// UI state only. Backend wiring is marked with TODO(backend).
 class LoginController extends GetxController {
@@ -41,11 +42,16 @@ class LoginController extends GetxController {
   }
 
   // ---------------- Navigation ----------------
+  /// Unified sign in for every role (Owner, Cashier, ...).
   void onLoginPressed() {
-    // TODO(backend): call the sign-in API with
-    // emailController.text and passwordController.text.
-    // TEMPORARY (design preview): always open the PIN screen.
-    Get.toNamed(AppRoutes.pin);
+    // TODO(backend): call the sign-in API with emailController.text and
+    // passwordController.text, then open the PIN screen of the role the
+    // API returns.
+    // TEMPORARY (design preview): an email containing "cashier" opens the
+    // Cashier PIN; anything else opens the Owner PIN.
+    final isCashier =
+        emailController.text.toLowerCase().contains('cashier');
+    Get.toNamed(isCashier ? CashierRoutes.pin : AppRoutes.pin);
   }
 
   void onForgotPasswordPressed() => Get.toNamed(AppRoutes.forgotPassword);

@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import '../../modules/cashier/c0_auth/c0_login_view.dart';
 import '../../modules/cashier/c0_auth/c0_pin_view.dart';
 import '../../modules/cashier/c1_home/c1_home_view.dart';
 import '../../modules/cashier/c2_sell/c2_sell_view.dart';
@@ -35,12 +34,8 @@ class CashierPages {
   static const Transition _variant = Transition.noTransition;
 
   static final List<GetPage> pages = [
-    // ---------------- C0 Login + PIN ----------------
-    GetPage(
-      name: CashierRoutes.login,
-      page: () => const C0LoginView(),
-      transition: _push,
-    ),
+    // ---------------- C0 PIN ----------------
+    // Sign in itself is the unified login (AppRoutes.login).
     GetPage(
       name: CashierRoutes.pin,
       page: () => const C0PinView(),

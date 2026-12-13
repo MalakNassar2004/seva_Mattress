@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../app/routes/app_routes.dart';
 import '../../../app/routes/cashier_routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
@@ -38,7 +39,7 @@ class C17MoreView extends StatelessWidget {
 
   void onChangeUserPressed() {
     // TODO(controller): end this cashier's session, keep the terminal.
-    Get.offAllNamed(CashierRoutes.login);
+    Get.offAllNamed(AppRoutes.login);
   }
 
   void onLockScreenPressed() {
@@ -57,7 +58,7 @@ class C17MoreView extends StatelessWidget {
 
   void onSignOutConfirmed() {
     // TODO(controller): sign out and clear the session.
-    Get.offAllNamed(CashierRoutes.login);
+    Get.offAllNamed(AppRoutes.login);
   }
 
   void onSignOutCancelled() {
