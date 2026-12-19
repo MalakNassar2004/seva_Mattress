@@ -45,6 +45,7 @@ import '../../modules/splash/splash_binding.dart';
 import '../../modules/splash/splash_view.dart';
 import 'app_routes.dart';
 import 'cashier_pages.dart';
+import 'driver_pages.dart';
 
 class AppPages {
   AppPages._();
@@ -252,5 +253,8 @@ class AppPages {
 
     // ---------------- Cashier role ----------------
     ...CashierPages.pages,
+
+    // ---------------- Delivery Driver role ----------------
+    ...DriverPages.pages,
   ];
 }
